@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Intensivo de Kubernetes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Montserrat:wght@300;400;500;700;800&display=swap');
+
+  :root{
+    color-scheme: light;
+    --surface:#ffffff; --ink:#000000; --ink-muted:#5e5e5e;
+    --black:#000000; --white:#ffffff;
+    --blue:#0066ff; --green:#00bf63;
+    --yellow:#ffb800; --orange:#ff8200; --red:#d50f0f;
+    --panel:#f5f8ff; --line:#d3dcec;
+    --tint-blue:#e8f0ff; --tint-green:#e3f7ec;
+    --code-bg:#1a1a1a; --code-bar:#2a2a2a; --code-keyword:#8fb8ff;
+    --code-literal:#7fdcae; --code-comment:#9a9a9a;
+    --blue-glow-0: rgba(0,102,255,0); --blue-glow-16: rgba(0,102,255,0.16); --blue-glow-35: rgba(0,102,255,0.35); --blue-glow-45: rgba(0,102,255,0.45);
+    --white-18: var(--white-18);
+    --sans: 'Montserrat', system-ui, sans-serif;
+    --code-font: 'Roboto Mono', ui-monospace, Menlo, Consolas, monospace;
+    /* Alias de la versión anterior de la página */
+    --bg: var(--surface);
+    --primary: var(--blue);
+    --primary-dim: var(--tint-blue);
+    --secondary: var(--green);
+    --secondary-dim: var(--tint-green);
+    --dark: var(--black);
+    --dark-dim: var(--panel);
+    --text: var(--ink);
+    --text-dim: var(--ink-muted);
+    --mono: var(--sans);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .wrap{ max-width: 1040px; width:100%; }
+
+  .slide-tag{ display:inline-block; font-family: var(--mono); font-size: 12px; font-weight:700; letter-spacing:0.04em; padding:6px 14px; border-radius:20px; background: var(--primary); color:var(--white); margin-bottom: 24px; }
+
+  header{ margin-bottom: 24px; }
+  .eyebrow{ font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--primary); margin-bottom: 8px; font-weight:700; }
+  h1{ font-size: 32px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.18; color: var(--ink); }
+  .sub{ color: var(--text-dim); font-size: 15px; margin-top: 16px; line-height: 1.6; text-align: justify; }
+  .sub b{ color: var(--text); font-weight: 700; }
+  code{ font-family: var(--mono); background: var(--dark-dim); padding: 1px 5px; border-radius: 4px; font-size: 0.88em; color: var(--text); }
+
+  .section-title{ font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform:uppercase; color: var(--dark); font-weight:700; margin: 40px 0 16px; }
+
+  /* ---------- mapa de objetos ---------- */
+  .map{ display:grid; grid-template-columns: 0.8fr 1.7fr 1.3fr; gap: 24px; align-items: stretch; }
+  .boundary{ position: relative; border: 2px dashed var(--primary); border-radius: 18px; padding: 40px 20px 20px; background: radial-gradient(ellipse at top, var(--primary-dim), transparent 70%); }
+  .boundary.sec{ border-color: var(--secondary); background: radial-gradient(ellipse at top, var(--secondary-dim), transparent 70%); }
+  .boundary.drk{ border-color: var(--dark); background: radial-gradient(ellipse at top, var(--dark-dim), transparent 70%); }
+  .boundary-label{ position:absolute; top:-14px; left:20px; background: var(--bg); padding: 2px 12px; font-family: var(--mono); font-weight: 700; font-size: 12px; color: var(--primary); border: 1px solid var(--primary); border-radius: 20px; }
+  .boundary.sec > .boundary-label{ color: var(--secondary); border-color: var(--secondary); }
+  .boundary.drk > .boundary-label{ color: var(--dark); border-color: var(--dark); }
+  .boundary-meta{ position:absolute; top:-14px; right:20px; background: var(--bg); padding: 2px 12px; font-family: var(--mono); font-size: 11px; color: var(--text-dim); border: 1px solid var(--line); border-radius: 20px; }
+  .boundary-meta b{ color: var(--primary); }
+  .map .boundary .boundary{ margin-top: 0; }
+  .map-text{ font-size: 12px; line-height: 1.5; color: var(--text-dim); margin-bottom: 16px; }
+  .map-text b{ color: var(--text); font-weight: 700; }
+  .chips{ display:flex; gap: 8px; flex-wrap: wrap; }
+  .chip{ font-family: var(--mono); font-size: 10.5px; font-weight:700; padding: 8px 10px; border-radius: 8px; background: var(--dark); color:var(--white); }
+  .chip.done{ background: var(--dark-dim); color: var(--text-dim); border: 1px dashed var(--line); }
+  .chip.accent{ background: var(--primary); }
+
+  /* ---------- tabla ---------- */
+  .table-wrap{ overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  table{ width: 100%; border-collapse: collapse; min-width: 900px; }
+  .table-note{ margin-top: 12px; font-size: 12.5px; line-height: 1.6; color: var(--text-dim); text-align: justify; }
+  .table-note b{ color: var(--text); font-weight: 700; }
+  th{ font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; text-align: left; color: var(--primary); padding: 16px; border-bottom: 1px solid var(--line); font-weight:700; }
+  td{ font-size: 12.5px; line-height: 1.5; color: var(--text-dim); padding: 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td{ border-bottom: none; }
+  td.obj{ font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--text); white-space: nowrap; }
+  td b{ color: var(--text); font-weight: 700; }
+
+  /* ---------- listas de puntos ---------- */
+  .points{ list-style:none; margin-top: 16px; }
+  .points li{ position:relative; padding-left: 24px; margin-bottom: 12px; font-size: 14px; line-height: 1.6; color: var(--text-dim); text-align: justify; }
+  .points li::before{ content:"◆"; position:absolute; left:0; top:0; color: var(--primary); font-family: var(--mono); font-size: 12px; line-height: 1.9; }
+  .points li b{ color: var(--text); font-weight:700; }
+  .points li:last-child{ margin-bottom: 0; }
+  .gotcha .points{ margin-top: 0; }
+  .gotcha .points li{ font-size: 12.5px; }
+  .gotcha .points li::before{ line-height: 2; }
+  .map + .map{ margin-top: 24px; }
+  .map.two{ grid-template-columns: 1fr 1fr; }
+
+  /* ---------- animaciones ---------- */
+  .sim{ background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .sim-head{ display:flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .sim-title{ font-family: var(--mono); font-size: 13px; color: var(--primary); font-weight:700; }
+  .sim-counter{ display:flex; gap: 8px; flex-wrap: wrap; }
+  .counter-pill{ font-family: var(--mono); font-size: 11.5px; font-weight:700; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line); background:var(--white); color: var(--text-dim); }
+  .counter-pill b{ color: var(--primary); }
+  .counter-pill.ok{ background: var(--dark); border-color: var(--dark); color:var(--white); }
+  .counter-pill.ok b{ color:var(--white); }
+
+  .cluster{ display:grid; gap: 24px; }
+  .cluster.c3{ grid-template-columns: repeat(3, 1fr); }
+  .cluster.c4{ grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .node{ position: relative; border: 2px dashed var(--secondary); border-radius: 16px; padding: 40px 16px 16px; background: radial-gradient(ellipse at top, var(--secondary-dim), transparent 75%); transition: border-color .5s, background .5s, opacity .5s; }
+  .node-label{ position:absolute; top:-14px; left:16px; background: var(--panel); padding: 2px 12px; font-family: var(--mono); font-weight: 700; font-size: 12px; color: var(--secondary); border: 1px solid var(--secondary); border-radius: 20px; transition: color .5s, border-color .5s; }
+  .node-state{ position:absolute; top:-14px; right:16px; background: var(--panel); padding: 2px 12px; font-family: var(--mono); font-size: 11px; font-weight:700; color: var(--text-dim); border: 1px solid var(--line); border-radius: 20px; }
+  .node-state::before{ content: "Ready"; }
+  .node.down{ border-color: var(--primary); border-style: solid; background: repeating-linear-gradient(135deg, var(--primary-dim), var(--primary-dim) 10px, var(--white) 10px, var(--white) 20px); animation: pulse 1.6s ease-in-out infinite; }
+  .node.down .node-label{ color: var(--primary); border-color: var(--primary); }
+  .node.down .node-state{ color: var(--primary); border-color: var(--primary); }
+  .node.down .node-state::before{ content: "NotReady"; }
+  .node.absent{ border-color: var(--line); background: none; opacity: .5; }
+  .node.absent .node-label{ color: var(--text-dim); border-color: var(--line); }
+  .node.absent .node-state::before{ content: "No existe aún"; }
+  @keyframes pulse{ 0%,100%{ box-shadow: 0 0 0 0 var(--blue-glow-0); } 50%{ box-shadow: 0 0 0 6px var(--blue-glow-16); } }
+
+  .pods{ display:flex; flex-direction:column; gap: 8px; min-height: 120px; }
+  .pods.short{ min-height: 58px; }
+  .pod{ font-family: var(--mono); font-size: 10.5px; font-weight:700; padding: 10px 12px; border-radius: 8px; border: 1.5px solid transparent; transition: opacity .6s, background .5s, color .5s, transform .6s; }
+  .pod-row{ display:flex; justify-content: space-between; gap: 8px; }
+  .pod .st{ font-weight:500; opacity: .85; }
+  .pod-ip{ font-weight:400; font-size: 9.5px; opacity: .8; margin-top: 4px; }
+  .pod.running{ background: var(--dark); color:var(--white); }
+  .pod.running .st::after{ content:"Running"; }
+  .pod.unknown{ background: var(--dark-dim); color: var(--text-dim); border-color: var(--dark); border-style: dashed; }
+  .pod.unknown .st::after{ content:"Unknown"; }
+  .pod.terminating{ background: var(--primary-dim); color: var(--primary); border-color: var(--primary); border-style: dashed; }
+  .pod.terminating .st::after{ content:"Terminating"; }
+  .pod.evicted{ background: var(--dark-dim); color: var(--text-dim); text-decoration: line-through; opacity: .45; transform: scale(.97); }
+  .pod.evicted .st::after{ content:"Perdido"; }
+  .pod.creating{ background: var(--secondary); color:var(--white); }
+  .pod.creating .st::after{ content:"Creating"; }
+  .pod.fresh{ background: var(--primary); color:var(--white); }
+  .pod.fresh .st::after{ content:"Running"; }
+  .pod.hidden{ opacity: 0; transform: translateY(-8px) scale(.96); }
+  .pod.hidden .st::after{ content:""; }
+
+  .lane-title{ font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dark); font-weight:700; margin: 28px 0 12px; }
+  .pvc{ font-family: var(--mono); font-size: 10.5px; font-weight:700; padding: 10px 12px; border-radius: 8px; border: 1.5px dashed var(--dark); background: var(--dark-dim); color: var(--text-dim); transition: background .5s, border-color .5s, color .5s; }
+  .pvc .pvc-row{ display:flex; justify-content: space-between; gap: 8px; }
+  .pvc .st{ font-weight:500; }
+  .pvc .pvc-data{ font-weight:400; font-size: 9.5px; margin-top: 4px; }
+  .pvc.bound{ background: var(--secondary-dim); border: 1.5px solid var(--secondary); color: var(--text); }
+  .pvc.bound .st::after{ content:"Montado"; }
+  .pvc.free{ background: var(--white); border: 1.5px dashed var(--secondary); color: var(--text); }
+  .pvc.free .st::after{ content:"Sin Pod"; }
+  .pvc.wait{ background: var(--primary-dim); border: 1.5px dashed var(--primary); color: var(--primary); }
+  .pvc.wait .st::after{ content:"En espera"; }
+
+  .sim-caption{ margin-top: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; min-height: 96px; }
+  .sim-caption h4{ font-family: var(--mono); font-size: 12.5px; color: var(--primary); margin-bottom: 8px; }
+  .sim-caption p{ font-size: 12.5px; line-height: 1.55; color: var(--text-dim); }
+  .sim-caption p b{ color: var(--text); font-weight:700; }
+
+  .sim-controls{ display:flex; align-items:center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .step-btn{ font-family: var(--mono); font-size: 11px; font-weight:700; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--white); color: var(--text-dim); cursor: pointer; }
+  .step-btn.active{ background: var(--primary); border-color: var(--primary); color:var(--white); }
+  .ctl-btn{ font-family: var(--mono); font-size: 13px; font-weight:700; padding: 12px 24px; border-radius: 30px; border: 0; background: var(--primary); color:var(--white); cursor: pointer; display:inline-flex; align-items:center; gap: 10px; margin-right: 8px; box-shadow: 0 6px 16px var(--blue-glow-35); transition: transform .15s, box-shadow .15s; }
+  .ctl-btn:hover{ transform: translateY(-1px); box-shadow: 0 8px 20px var(--blue-glow-45); }
+  .ctl-btn .ico{ display:inline-flex; align-items:center; justify-content:center; width: 22px; height: 22px; border-radius: 50%; background:var(--white); color: var(--primary); font-size: 10px; }
+  .ctl-btn.playing{ background: var(--dark); box-shadow: none; }
+  .ctl-btn.playing .ico{ color: var(--dark); }
+  .ctl-btn.paused{ animation: beckon 1.8s ease-in-out infinite; }
+  @keyframes beckon{ 0%,100%{ box-shadow: 0 6px 16px var(--blue-glow-35), 0 0 0 0 var(--blue-glow-45); } 50%{ box-shadow: 0 6px 16px var(--blue-glow-35), 0 0 0 12px var(--blue-glow-0); } }
+  .sim-note{ margin-top: 16px; font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); }
+
+  /* ---------- visuales de introducción ---------- */
+  .viz{ margin: 14px 0 6px 24px; }
+  .viz-caption{ font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dark); font-weight:700; margin-bottom: 14px; }
+  .cgrid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cbox{ position:relative; border: 2px dashed var(--secondary); border-radius: 14px; padding: 30px 14px 14px; background: radial-gradient(ellipse at top, var(--secondary-dim), transparent 75%); }
+  .cbox-label{ position:absolute; top:-12px; left:14px; background: var(--bg); padding: 1px 10px; font-family: var(--mono); font-weight:700; font-size: 11px; color: var(--secondary); border: 1px solid var(--secondary); border-radius: 20px; }
+  .sw{ background:var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display:flex; flex-direction:column; gap: 5px; }
+  .sw-tag{ align-self:flex-start; font-family: var(--mono); font-size: 9.5px; font-weight:700; padding: 2px 8px; border-radius: 20px; background: var(--dark); color:var(--white); }
+  .sw-tag.script{ background: var(--primary); }
+  .sw b{ font-family: var(--mono); font-size: 12px; color: var(--text); }
+  .sw-desc{ font-size: 11.5px; line-height: 1.45; color: var(--text-dim); }
+  .viz .boundary{ padding-top: 40px; }
+  .node-state.host::before{ content: ""; }
+  .viz .pods{ min-height: 0; gap: 6px; }
+  .viz .pods .chip{ text-align:center; }
+
+  .topo-wrap{ overflow-x:auto; }
+  .topo{ position:relative; min-width: 640px; padding: 14px 10px 10px; }
+  .topo-nodes{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .tnode{ position:relative; height: 292px; border: 2px solid var(--line); border-radius: 16px; background: var(--panel); }
+  .tnode .node-label{ background: var(--bg); }
+  .tpod{ position:absolute; left: 14px; right: 14px; height: 40px; display:flex; align-items:center; padding: 0 12px; border-radius: 8px; background: var(--dark); color:var(--white); font-family: var(--mono); font-size: 10.5px; font-weight:700; }
+  .tpod.r0{ top: 56px; } .tpod.r1{ top: 140px; } .tpod.r2{ top: 224px; }
+  .tpod.dep{ border-left: 5px solid var(--primary); }
+  .tpod.sts{ border-left: 5px solid var(--yellow); }
+  .tpod.ds{ border-left: 5px solid var(--secondary); }
+  .band{ position:absolute; left: 0; right: 0; height: 72px; border: 2px dashed var(--primary); border-radius: 16px; pointer-events:none; z-index: 2; }
+  .band.sts{ border-color: var(--dark); }
+  .band.ds{ border-color: var(--secondary); }
+  .band-label{ position:absolute; top:-11px; left: 18px; background: var(--bg); padding: 1px 12px; font-family: var(--mono); font-weight:700; font-size: 11px; color: var(--primary); border: 1px solid var(--primary); border-radius: 20px; }
+  .band.sts .band-label{ color: var(--dark); border-color: var(--dark); }
+  .band.ds .band-label{ color: var(--secondary); border-color: var(--secondary); }
+  .band-meta{ position:absolute; top:-11px; right: 18px; background: var(--bg); padding: 1px 12px; font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); border: 1px solid var(--line); border-radius: 20px; }
+  .viz-note{ margin-top: 12px; font-size: 12.5px; line-height: 1.55; color: var(--text-dim); }
+  .viz-note b{ color: var(--text); font-weight:700; }
+
+  /* ---------- conectividad IP ---------- */
+  .ipgrid{ display:grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .ipflow{ display:flex; align-items:center; gap: 10px; }
+  .ipnode{ font-family: var(--mono); font-size: 10.5px; font-weight:700; border-radius: 10px; padding: 10px 12px; text-align:center; }
+  .ipnode.client{ background: var(--dark-dim); color: var(--text); border: 1px solid var(--line); }
+  .ipnode.svc{ background: var(--primary); color:var(--white); line-height: 1.5; }
+  .ipnode.svc small{ display:block; font-weight:400; font-size: 9.5px; opacity:.9; }
+  .ipnode.svc code{ background: var(--white-18); color:var(--white); font-size: 10px; }
+  .iparrow{ color: var(--text-dim); font-family: var(--mono); }
+  .ippods{ flex:1; display:flex; flex-direction:column; gap: 6px; }
+  .ippods .chip small{ display:block; font-weight:400; font-size: 9.5px; opacity:.85; margin-top: 2px; }
+  .ippods .chip.new{ background: var(--primary); }
+  .ippods .chip s{ opacity:.6; }
+
+  /* ---------- avisos y tarjetas ---------- */
+  .gotcha{ border: 2px solid var(--primary); background: var(--primary-dim); border-radius: 14px; padding: 24px; margin-top: 40px; }
+  .gotcha-title{ font-family: var(--mono); font-weight:700; font-size: 12.5px; color: var(--primary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .gotcha p{ font-size: 12.5px; line-height: 1.6; color: var(--text-dim); text-align: justify; }
+  .gotcha p b{ color: var(--text); font-weight: 700; }
+  .gotcha code{ background:var(--white); border: 1px solid var(--line); }
+
+  .explain{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .exp-card{ background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+  .exp-card h3{ font-family: var(--mono); font-size: 12px; margin-bottom: 8px; color: var(--primary); }
+  .exp-card p{ font-size: 12.5px; line-height: 1.55; color: var(--text-dim); }
+  .exp-card p b{ color: var(--text); font-weight: 700; }
+
+  .payoff-note{ margin-top: 24px; background: var(--dark); border-radius: 14px; padding: 24px; }
+  .payoff-note-label{ font-family: var(--mono); font-size: 11px; color: var(--white); font-weight:700; letter-spacing:0.06em; margin-bottom: 8px; }
+  .payoff-note p{ color: var(--white); font-size: 13.5px; line-height:1.6; text-align: justify; }
+  .payoff-note p b{ color: var(--secondary-dim); }
+
+  footer.nav{ margin-top: 40px; display:flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+
+  @media (max-width: 780px){
+    .map{ grid-template-columns: 1fr; }
+    .cluster.c3, .cluster.c4{ grid-template-columns: 1fr; }
+    .ipgrid{ grid-template-columns: 1fr; }
+    .cgrid{ grid-template-columns: 1fr; }
+    .viz{ margin-left: 0; }
+    .map.two{ grid-template-columns: 1fr; }
+    .explain{ grid-template-columns: 1fr; }
+    h1{ font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .node.down, .ctl-btn.paused{ animation: none; }
+    .pod, .node{ transition: none; }
+  }
+
+  /* Marca dgm.: ajustes de la adaptación (26/12/2026) */
+  code{ font-family: var(--code-font); }
+  .section-title{ color: var(--blue); }
+  th{ background: var(--yellow); color: var(--ink); }
+  thead th:first-child, tr:first-child th:first-child{ border-top-left-radius: 12px; }
+  thead th:last-child, tr:first-child th:last-child{ border-top-right-radius: 12px; }
+  .node-label, .cbox-label, .boundary.sec > .boundary-label, .band.ds .band-label{ color: var(--ink); }
+  .pod.terminating, .pvc.wait{ color: var(--ink); }
+  .pod.creating{ background: var(--yellow); color: var(--ink); }
+  .payoff-note p b{ color: var(--white); }
+  .gotcha, .gotcha *{ color: var(--ink); }
+  .hero-fig{ margin: 8px 0 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .hero-fig svg{ display:block; width:100%; height:auto; }
+  .hero-fig figcaption{ font-size: 13px; color: var(--ink-muted); margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="slide-tag">Intensivo de Kubernetes</div>
+
+  <header>
+    <div class="eyebrow">// ¿Desplegar Aplicaciones resilientes? Kubernetes es la solución</div>
+    <h1>Qué es y Cómo funciona Kubernetes</h1>
+    <figure class="hero-fig">
+      <svg viewBox="0 0 900 230" role="img" aria-label="Un plano de control de Kubernetes vigila tres nodos con Pods; cuando un Pod se pierde, crea otro nuevo en un nodo sano">
+        <g font-family="Montserrat, sans-serif" font-weight="700" stroke="var(--black)" stroke-width="2">
+          <rect x="350" y="12" width="200" height="54" rx="14" fill="var(--blue)"/>
+          <text x="450" y="45" text-anchor="middle" fill="var(--white)" stroke="none" font-size="16">Plano de control</text>
+          <path d="M450 66 V92 M150 92 H750 M150 92 V112 M450 92 V112 M750 92 V112" fill="none" stroke="var(--blue)" stroke-width="3"/>
+          <rect x="40" y="112" width="220" height="104" rx="16" fill="var(--white)" stroke-dasharray="7 5"/>
+          <rect x="340" y="112" width="220" height="104" rx="16" fill="var(--white)" stroke-dasharray="7 5"/>
+          <rect x="640" y="112" width="220" height="104" rx="16" fill="var(--white)" stroke-dasharray="7 5"/>
+          <text x="60" y="138" fill="var(--ink)" stroke="none" font-size="14">Nodo 1</text>
+          <text x="360" y="138" fill="var(--ink)" stroke="none" font-size="14">Nodo 2</text>
+          <text x="660" y="138" fill="var(--ink)" stroke="none" font-size="14">Nodo 3</text>
+          <rect x="60" y="152" width="80" height="44" rx="10" fill="var(--black)"/><text x="100" y="179" text-anchor="middle" fill="var(--white)" stroke="none" font-size="14">Pod</text>
+          <rect x="160" y="152" width="80" height="44" rx="10" fill="var(--black)"/><text x="200" y="179" text-anchor="middle" fill="var(--white)" stroke="none" font-size="14">Pod</text>
+          <rect x="360" y="152" width="80" height="44" rx="10" fill="var(--black)"/><text x="400" y="179" text-anchor="middle" fill="var(--white)" stroke="none" font-size="14">Pod</text>
+          <rect x="460" y="152" width="80" height="44" rx="10" fill="var(--white)" stroke-dasharray="5 4"/><text x="500" y="179" text-anchor="middle" fill="var(--ink-muted)" stroke="none" font-size="13" text-decoration="line-through">Pod</text>
+          <rect x="660" y="152" width="80" height="44" rx="10" fill="var(--black)"/><text x="700" y="179" text-anchor="middle" fill="var(--white)" stroke="none" font-size="14">Pod</text>
+          <rect x="760" y="152" width="80" height="44" rx="10" fill="var(--yellow)"/><text x="800" y="179" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="14">Nuevo</text>
+          <path d="M545 174 C 620 230, 700 230, 756 186" fill="none" stroke="var(--green)" stroke-width="3" stroke-dasharray="6 5"/>
+          <path d="M748 180 l10 4 l-4 10" fill="none" stroke="var(--green)" stroke-width="3"/>
+        </g>
+      </svg>
+      <figcaption>Kubernetes compara lo que hay con lo que se ha pedido: si un Pod se pierde, el plano de control crea otro en un nodo sano.</figcaption>
+    </figure>
+    <ul class="points">
+      <li><b>Contenedor:</b> empaqueta <b>software</b> que cumple una función concreta dentro de la aplicación desplegada. Puede venir de una <b>imagen Docker</b> (un servidor web, una API, una base de datos…) o de <b>código suelto</b>, como un script en Python o Bash.</li>
+    </ul>
+    <div class="viz">
+      <div class="viz-caption">◆ Un contenedor y el software que lleva dentro</div>
+      <div class="cgrid">
+        <div class="cbox"><div class="cbox-label">Contenedor</div><div class="sw"><span class="sw-tag">imagen Docker</span><b>nginx:alpine</b><span class="sw-desc">Sirve las páginas web.</span></div></div>
+        <div class="cbox"><div class="cbox-label">Contenedor</div><div class="sw"><span class="sw-tag">imagen Docker</span><b>mi-api:1.4</b><span class="sw-desc">Atiende las peticiones de la API.</span></div></div>
+        <div class="cbox"><div class="cbox-label">Contenedor</div><div class="sw"><span class="sw-tag script">código suelto</span><b>informe.py</b><span class="sw-desc">Script en Python que genera un informe cada día.</span></div></div>
+      </div>
+    </div>
+
+    <ul class="points">
+      <li><b>Pod:</b> agrupa uno o varios contenedores que se ejecutan juntos en el mismo nodo y comparten IP. Un Pod ejecuta contenedores, pero <b>no sabe reponerse ni replicarse</b>: si desaparece, nadie lo vuelve a crear. El <b>conjunto de Pods</b> es lo que conforma la aplicación desplegada.</li>
+    </ul>
+    <div class="viz">
+      <div class="viz-caption">◆ Dentro de un Pod: varios contenedores</div>
+      <div class="boundary">
+        <div class="boundary-label">Pod</div>
+        <div class="boundary-meta">una sola IP compartida: <b>10.244.1.4</b></div>
+        <div class="cgrid">
+          <div class="cbox"><div class="cbox-label">Contenedor</div><div class="sw"><span class="sw-tag">imagen Docker</span><b>nginx:alpine</b><span class="sw-desc">Sirve las páginas web.</span></div></div>
+          <div class="cbox"><div class="cbox-label">Contenedor</div><div class="sw"><span class="sw-tag">imagen Docker</span><b>mi-api:1.4</b><span class="sw-desc">Atiende las peticiones de la API.</span></div></div>
+          <div class="cbox"><div class="cbox-label">Contenedor</div><div class="sw"><span class="sw-tag script">código suelto</span><b>informe.py</b><span class="sw-desc">Script en Python que genera un informe cada día.</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="points">
+      <li><b>Nodo:</b> es la máquina donde se ejecutan los Pods. Puede ser un <b>servidor físico</b>, una <b>máquina virtual</b> creada por un hipervisor (Proxmox, por ejemplo) o una instancia en la nube: para Kubernetes es indiferente. El conjunto de nodos que Kubernetes gestiona como una sola pieza es el <b>clúster</b>. Tú no eliges en qué nodo va cada Pod: lo decide <b>Kubernetes</b> según los recursos libres.</li>
+    </ul>
+    <div class="viz">
+      <div class="viz-caption">◆ Un clúster: varios nodos con los Pods repartidos entre ellos</div>
+      <div class="boundary drk">
+        <div class="boundary-label">Clúster</div>
+        <div class="boundary-meta">conjunto de nodos</div>
+        <div class="cluster c3">
+          <div class="node"><div class="node-label">NODO 1</div><div class="node-state host">servidor físico</div><div class="pods"><div class="chip">Pod 1</div><div class="chip">Pod 2</div><div class="chip">Pod 3</div></div></div>
+          <div class="node"><div class="node-label">NODO 2</div><div class="node-state host">VM · Proxmox</div><div class="pods"><div class="chip">Pod 4</div><div class="chip">Pod 5</div></div></div>
+          <div class="node"><div class="node-label">NODO 3</div><div class="node-state host">VM · Proxmox</div><div class="pods"><div class="chip">Pod 6</div><div class="chip">Pod 7</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="points">
+      <li><b>Qué hace Kubernetes por ti:</b> reparte los Pods entre los nodos y vigila que sigan existiendo, sin que tengas que entrar a cada máquina. Lo que <b>no</b> hace es crear ni reparar las máquinas en sí: si un nodo muere, los Pods se recrean en otros, pero el servidor o la VM hay que recuperarlos o sustituirlos desde la infraestructura.</li>
+      <li><b>Objetos que vigilan los Pods:</b> por encima del Pod hay objetos que sí controlan cuántos Pods existen. Un <b>ReplicaSet</b> mantiene N réplicas; un <b>Deployment</b> añade actualizaciones controladas sobre ReplicaSets; un <b>StatefulSet</b> hace lo mismo para Pods que necesitan memoria persistente; un <b>DaemonSet</b> coloca un Pod en cada nodo; y un <b>Job</b> ejecuta tareas que deben terminar.</li>
+      <li><b>En un clúster de varios nodos</b>, ese estado deseado se cumple aunque un nodo falle: los Pods perdidos se <b>recrean</b> en nodos sanos, con matices según el objeto (se detallan más abajo).</li>
+    </ul>
+    <div class="viz">
+      <div class="viz-caption">◆ Un clúster de 3 nodos y quién gobierna cada Pod</div>
+      <div class="topo-wrap">
+        <div class="topo">
+          <div class="topo-nodes">
+            <div class="tnode"><div class="node-label">NODO 1</div><div class="tpod dep r0">web-2kx7p</div><div class="tpod sts r1">db-0</div><div class="tpod ds r2">agente-7k2xp</div></div>
+            <div class="tnode"><div class="node-label">NODO 2</div><div class="tpod dep r0">web-x4q2m</div><div class="tpod sts r1">db-1</div><div class="tpod ds r2">agente-m4d9c</div></div>
+            <div class="tnode"><div class="node-label">NODO 3</div><div class="tpod dep r0">web-r7j3w</div><div class="tpod sts r1">db-2</div><div class="tpod ds r2">agente-q8f1v</div></div>
+          </div>
+          <div class="band dep" style="top:54px"><span class="band-label">Deployment · web</span><span class="band-meta">3 réplicas repartidas</span></div>
+          <div class="band sts" style="top:138px"><span class="band-label">StatefulSet · db</span><span class="band-meta">3 réplicas · Memoria Persistente (PVC) propia</span></div>
+          <div class="band ds" style="top:222px"><span class="band-label">DaemonSet · agente</span><span class="band-meta">1 Pod por nodo</span></div>
+        </div>
+      </div>
+      <p class="viz-note">Las líneas discontinuas agrupan los Pods que <b>gobierna</b> cada objeto: si falta algún Pod, ese objeto lo repone.</p>
+    </div>
+  </header>
+
+  <div class="section-title">◆ El mapa — quién gestiona a quién</div>
+  <div class="map">
+    <div class="boundary drk">
+      <div class="boundary-label">Pod suelto</div>
+      <p class="map-text">Nadie lo supervisa. Si se <b>elimina</b>, no vuelve.</p>
+      <div class="chips"><div class="chip">web-pod</div></div>
+    </div>
+
+    <div class="boundary">
+      <div class="boundary-label">Deployment</div>
+      <div class="boundary-meta">replicas: <b>3</b></div>
+      <p class="map-text">Gestiona <b>ReplicaSets</b> y, con ellos, las actualizaciones y los rollbacks.</p>
+      <div class="boundary sec">
+        <div class="boundary-label">ReplicaSet</div>
+        <p class="map-text">Cuenta Pods con su <b>selector</b> y crea o elimina hasta llegar a N, sin fijarse en lo que contienen.</p>
+        <div class="chips">
+          <div class="chip">web-6f8c9d-2kx7p</div>
+          <div class="chip">web-6f8c9d-8hv4t</div>
+          <div class="chip">web-6f8c9d-x4q2m</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="boundary drk">
+      <div class="boundary-label">Job</div>
+      <div class="boundary-meta">completions: <b>3</b></div>
+      <p class="map-text">Crea Pods que ejecutan una tarea y <b>terminan</b>. No se reponen al acabar.</p>
+      <div class="chips">
+        <div class="chip done">tarea-a1 · Completed</div>
+        <div class="chip done">tarea-b2 · Completed</div>
+        <div class="chip accent">tarea-c3 · Running</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="map two">
+    <div class="boundary">
+      <div class="boundary-label">StatefulSet</div>
+      <div class="boundary-meta">replicas: <b>3</b></div>
+      <p class="map-text">Como un Deployment, pero cada Pod tiene <b>identidad fija</b> (nombres ordenados que se conservan al recrearlo) y <b>su propia Memoria Persistente (PVC)</b>, que lo acompaña siempre.</p>
+      <div class="chips">
+        <div class="chip">db-0 ▸ PVC 0</div>
+        <div class="chip">db-1 ▸ PVC 1</div>
+        <div class="chip">db-2 ▸ PVC 2</div>
+      </div>
+    </div>
+
+    <div class="boundary sec">
+      <div class="boundary-label">DaemonSet</div>
+      <div class="boundary-meta">1 Pod <b>por nodo</b></div>
+      <p class="map-text">No se cuenta por réplicas: garantiza <b>un Pod en cada nodo</b> (o solo en los nodos que cumplan un criterio). Si entra un nodo nuevo, recibe su Pod automáticamente.</p>
+      <div class="chips">
+        <div class="chip">agente · nodo 1</div>
+        <div class="chip">agente · nodo 2</div>
+        <div class="chip">agente · nodo 3</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">◆ Comparativa rápida</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Objeto</th><th>Qué garantiza</th><th>Si un Pod desaparece</th><th>¿Se recupera la información guardada del Pod antiguo en el nuevo?</th><th>¿Los Pods se actualizan solos cuando se actualiza o parchea la aplicación desplegada?</th><th>Cuándo se usa</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="obj">Pod</td>
+          <td>Ejecuta uno o varios contenedores que comparten IP.</td>
+          <td><b>Nadie lo repone</b> si se elimina.</td>
+          <td><b>No</b>: la información guardada se pierde con el Pod.</td>
+          <td><b>No:</b> habría que borrar el Pod y volver a crearlo a mano con los cambios.</td>
+          <td>Pruebas y depuración puntual.</td>
+        </tr>
+        <tr>
+          <td class="obj">ReplicaSet</td>
+          <td><b>N réplicas</b> de un Pod siempre vivas.</td>
+          <td>Crea uno <b>nuevo</b> a partir de su plantilla.</td>
+          <td><b>No</b>: el Pod nuevo parte vacío.</td>
+          <td><b>No</b>: no lo detecta, solo cuenta Pods, no mira qué contienen. Los existentes siguen con la versión antigua.</td>
+          <td>Casi nunca directo: lo gestiona un Deployment.</td>
+        </tr>
+        <tr>
+          <td class="obj">Deployment</td>
+          <td>N réplicas <b>y</b> actualizaciones controladas.</td>
+          <td>Su ReplicaSet crea uno nuevo.</td>
+          <td><b>No garantizado</b>: el Pod nuevo parte vacío.</td>
+          <td><b>Sí</b>: despliega la versión nueva poco a poco (rolling update) y guarda historial para volver atrás (rollback).</td>
+          <td>Aplicaciones que deben estar siempre arriba (web, APIs).</td>
+        </tr>
+        <tr>
+          <td class="obj">StatefulSet</td>
+          <td>N réplicas con <b>identidad estable</b> y su propia <b>Memoria Persistente (PVC)</b>.</td>
+          <td>Lo recrea con el <b>mismo nombre</b> (la IP sí cambia).</td>
+          <td><b>Sí</b>: el Pod nuevo reengancha su PVC con la información guardada.</td>
+          <td><b>Sí</b>, de forma ordenada: un Pod cada vez.</td>
+          <td>Bases de datos, colas, brokers: todo lo que guarda estado en disco.</td>
+        </tr>
+        <tr>
+          <td class="obj">DaemonSet</td>
+          <td><b>1 Pod por nodo</b>, o por cada nodo que cumpla un criterio.</td>
+          <td>Lo recrea <b>en ese mismo nodo</b>.</td>
+          <td><b>No garantizado</b>: el Pod nuevo parte vacío.</td>
+          <td><b>Sí</b>, nodo a nodo (rolling update).</td>
+          <td>Agentes de nodo: red (kube-proxy), logs, monitorización.</td>
+        </tr>
+        <tr>
+          <td class="obj">Job</td>
+          <td>Que una tarea <b>termine con éxito</b> las veces indicadas.</td>
+          <td>Lo <b>reintenta</b> hasta agotar sus reintentos.</td>
+          <td>No aplica: cada intento parte vacío.</td>
+          <td>No aplica: es una tarea finita.</td>
+          <td>Migraciones, copias de seguridad, procesos por lotes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note"><b>Importante:</b> salvo que se monte memoria persistente (PVC) de forma explícita, lo que un Pod guarda en su propio disco desaparece con él. Solo el StatefulSet asigna una Memoria Persistente (PVC) propia a cada réplica de forma automática; Deployment y DaemonSet no lo garantizan.</p>
+
+  <div class="section-title">◆ Deployment — un nodo cae y el estado deseado se restablece</div>
+  <div class="sim" data-sim="deploy">
+    <div class="sim-head">
+      <div class="sim-title">Deployment <code>web</code> · replicas: 6 · 3 nodos</div>
+      <div class="sim-counter">
+        <div class="counter-pill">Deseado: <b class="js-desired">6</b></div>
+        <div class="counter-pill js-avail-pill">Disponibles: <b class="js-avail">6</b></div>
+      </div>
+    </div>
+
+    <div class="cluster c3">
+      <div class="node" data-node="node1">
+        <div class="node-label">NODO 1</div><div class="node-state"></div>
+        <div class="pods">
+          <div class="pod running" data-pod="p1"><div class="pod-row"><span>web-6f8c9d-2kx7p</span><span class="st"></span></div><div class="pod-ip">IP 10.244.1.4</div></div>
+          <div class="pod running" data-pod="p2"><div class="pod-row"><span>web-6f8c9d-8hv4t</span><span class="st"></span></div><div class="pod-ip">IP 10.244.1.5</div></div>
+          <div class="pod hidden" data-pod="n1"><div class="pod-row"><span>web-6f8c9d-c2z6k</span><span class="st"></span></div><div class="pod-ip">IP 10.244.1.9 · nueva</div></div>
+        </div>
+      </div>
+      <div class="node" data-node="node2">
+        <div class="node-label">NODO 2</div><div class="node-state"></div>
+        <div class="pods">
+          <div class="pod running" data-pod="p3"><div class="pod-row"><span>web-6f8c9d-x4q2m</span><span class="st"></span></div><div class="pod-ip">IP 10.244.2.6</div></div>
+          <div class="pod running" data-pod="p4"><div class="pod-row"><span>web-6f8c9d-m9d5c</span><span class="st"></span></div><div class="pod-ip">IP 10.244.2.7</div></div>
+        </div>
+      </div>
+      <div class="node" data-node="node3">
+        <div class="node-label">NODO 3</div><div class="node-state"></div>
+        <div class="pods">
+          <div class="pod running" data-pod="p5"><div class="pod-row"><span>web-6f8c9d-r7j3w</span><span class="st"></span></div><div class="pod-ip">IP 10.244.3.4</div></div>
+          <div class="pod running" data-pod="p6"><div class="pod-row"><span>web-6f8c9d-t5n8b</span><span class="st"></span></div><div class="pod-ip">IP 10.244.3.5</div></div>
+          <div class="pod hidden" data-pod="n2"><div class="pod-row"><span>web-6f8c9d-q8f1v</span><span class="st"></span></div><div class="pod-ip">IP 10.244.3.8 · nueva</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim-caption" aria-live="polite">
+      <h4 class="cap-title"></h4>
+      <p class="cap-text"></p>
+    </div>
+
+    <div class="sim-controls">
+      <button class="ctl-btn" type="button"></button>
+      <button class="step-btn" data-step="0" type="button">1 · Estable</button><button class="step-btn" data-step="1" type="button">2 · Falla el nodo</button><button class="step-btn" data-step="2" type="button">3 · Pods perdidos</button><button class="step-btn" data-step="3" type="button">4 · Recreación</button><button class="step-btn" data-step="4" type="button">5 · Restablecido</button><button class="step-btn" data-step="5" type="button">6 · Nodo recuperado</button>
+    </div>
+    <div class="sim-note">Tiempo acelerado: en un clúster real, entre la caída del nodo y la recreación de los Pods pasan por defecto unos 5 minutos.</div>
+  </div>
+
+  <div class="section-title">◆ StatefulSet — el Pod vuelve con su nombre y sus datos</div>
+  <div class="sim" data-sim="sts">
+    <div class="sim-head">
+      <div class="sim-title">StatefulSet <code>db</code> · replicas: 3 · una Memoria Persistente (PVC) por Pod</div>
+      <div class="sim-counter">
+        <div class="counter-pill">Deseado: <b class="js-desired">3</b></div>
+        <div class="counter-pill js-avail-pill">Disponibles: <b class="js-avail">3</b></div>
+      </div>
+    </div>
+
+    <div class="cluster c3">
+      <div class="node" data-node="node1">
+        <div class="node-label">NODO 1</div><div class="node-state"></div>
+        <div class="pods short">
+          <div class="pod running" data-pod="d0"><div class="pod-row"><span>db-0</span><span class="st"></span></div><div class="pod-ip">IP 10.244.1.4</div></div>
+        </div>
+      </div>
+      <div class="node" data-node="node2">
+        <div class="node-label">NODO 2</div><div class="node-state"></div>
+        <div class="pods short">
+          <div class="pod running" data-pod="d1"><div class="pod-row"><span>db-1</span><span class="st"></span></div><div class="pod-ip">IP 10.244.2.7</div></div>
+        </div>
+      </div>
+      <div class="node" data-node="node3">
+        <div class="node-label">NODO 3</div><div class="node-state"></div>
+        <div class="pods short">
+          <div class="pod running" data-pod="d2"><div class="pod-row"><span>db-2</span><span class="st"></span></div><div class="pod-ip">IP 10.244.3.4</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="lane-title">Memoria Persistente (PVC) — vive fuera del Pod</div>
+    <div class="cluster c3">
+      <div class="pvc bound" data-pvc="v0"><div class="pvc-row"><span>PVC db-data-0</span><span class="st"></span></div><div class="pvc-data">✔ información guardada intacta</div></div>
+      <div class="pvc bound" data-pvc="v1"><div class="pvc-row"><span>PVC db-data-1</span><span class="st"></span></div><div class="pvc-data">✔ información guardada intacta</div></div>
+      <div class="pvc bound" data-pvc="v2"><div class="pvc-row"><span>PVC db-data-2</span><span class="st"></span></div><div class="pvc-data">✔ información guardada intacta</div></div>
+    </div>
+
+    <div class="sim-caption" aria-live="polite">
+      <h4 class="cap-title"></h4>
+      <p class="cap-text"></p>
+    </div>
+
+    <div class="sim-controls">
+      <button class="ctl-btn" type="button"></button>
+      <button class="step-btn" data-step="0" type="button">1 · Estable</button><button class="step-btn" data-step="1" type="button">2 · Pod perdido</button><button class="step-btn" data-step="2" type="button">3 · Mismo nombre</button><button class="step-btn" data-step="3" type="button">4 · Datos recuperados</button><button class="step-btn" data-step="4" type="button">5 · Cae el nodo</button><button class="step-btn" data-step="5" type="button">6 · Espera segura</button>
+    </div>
+    <div class="sim-note">Tiempo acelerado: en un clúster real, entre la caída del nodo y el estado Terminating pasan por defecto unos 5 minutos.</div>
+  </div>
+
+  <div class="section-title">◆ DaemonSet — un Pod por nodo, también cuando el clúster crece o falla</div>
+  <div class="sim" data-sim="ds">
+    <div class="sim-head">
+      <div class="sim-title">DaemonSet <code>agente</code> · 1 Pod por nodo</div>
+      <div class="sim-counter">
+        <div class="counter-pill">Deseado: <b class="js-desired">3</b></div>
+        <div class="counter-pill js-avail-pill">Disponibles: <b class="js-avail">3</b></div>
+      </div>
+    </div>
+
+    <div class="cluster c4">
+      <div class="node" data-node="node1">
+        <div class="node-label">NODO 1</div><div class="node-state"></div>
+        <div class="pods short">
+          <div class="pod running" data-pod="a1"><div class="pod-row"><span>agente-7k2xp</span><span class="st"></span></div><div class="pod-ip">IP 10.244.1.3</div></div>
+        </div>
+      </div>
+      <div class="node" data-node="node2">
+        <div class="node-label">NODO 2</div><div class="node-state"></div>
+        <div class="pods short">
+          <div class="pod running" data-pod="a2"><div class="pod-row"><span>agente-m4d9c</span><span class="st"></span></div><div class="pod-ip">IP 10.244.2.3</div></div>
+        </div>
+      </div>
+      <div class="node" data-node="node3">
+        <div class="node-label">NODO 3</div><div class="node-state"></div>
+        <div class="pods short">
+          <div class="pod running" data-pod="a3"><div class="pod-row"><span>agente-q8f1v</span><span class="st"></span></div><div class="pod-ip">IP 10.244.3.3</div></div>
+        </div>
+      </div>
+      <div class="node absent" data-node="node4">
+        <div class="node-label">NODO 4</div><div class="node-state"></div>
+        <div class="pods short">
+          <div class="pod hidden" data-pod="a4"><div class="pod-row"><span>agente-t5n8b</span><span class="st"></span></div><div class="pod-ip">IP 10.244.4.3</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim-caption" aria-live="polite">
+      <h4 class="cap-title"></h4>
+      <p class="cap-text"></p>
+    </div>
+
+    <div class="sim-controls">
+      <button class="ctl-btn" type="button"></button>
+      <button class="step-btn" data-step="0" type="button">1 · Un Pod por nodo</button><button class="step-btn" data-step="1" type="button">2 · Nodo nuevo</button><button class="step-btn" data-step="2" type="button">3 · Pod automático</button><button class="step-btn" data-step="3" type="button">4 · Cobertura total</button><button class="step-btn" data-step="4" type="button">5 · Cae un nodo</button><button class="step-btn" data-step="5" type="button">6 · Recuperado</button>
+    </div>
+    <div class="sim-note">Tiempo acelerado: un nodo nuevo recibe su Pod en cuanto el DaemonSet lo detecta, sin que nadie lo pida.</div>
+  </div>
+
+  <div class="gotcha">
+    <div class="gotcha-title">✗ Los Pods no se mueven: se recrean</div>
+    <ul class="points">
+      <li><b>Deployment / ReplicaSet:</b> un Pod nunca migra de un nodo a otro. Cuando un nodo deja de responder, sus Pods se dan por perdidos tras un tiempo de tolerancia (unos <b>5 minutos</b> por defecto) y el ReplicaSet crea Pods <b>completamente nuevos</b>, con otro nombre y otra IP, que Kubernetes coloca en nodos sanos.</li>
+      <li><b>Sin reequilibrio:</b> cuando el nodo se recupera, <b>los Pods nuevos se quedan donde están</b> y el nodo recuperado queda libre para futuros Pods.</li>
+      <li><b>La información guardada no viaja con el Pod:</b> lo que un Pod guarda en su propio disco desaparece cuando se recrea. Un Deployment o un DaemonSet <b>no garantizan</b> conservarlo; para eso hace falta memoria persistente (PVC), y solo el StatefulSet asigna una propia a cada réplica de forma automática.</li>
+      <li><b>StatefulSet, más cauto:</b> si el nodo no responde, Kubernetes no puede saber si el Pod sigue escribiendo en su disco. Para no arriesgar dos Pods sobre el mismo PVC, <b>no lo recrea solo</b>: el Pod queda en <code>Terminating</code> o <code>Unknown</code> hasta que el nodo vuelve o alguien interviene.</li>
+      <li><b>DaemonSet, sin adónde ir:</b> su Pod está ligado a su nodo. Si el nodo cae, ese Pod no se recrea en otro sitio; reaparece solo cuando el nodo vuelve a estar Ready.</li>
+    </ul>
+  </div>
+
+  <div class="explain">
+    <div class="exp-card">
+      <h3>◆ El estado deseado manda</h3>
+      <p>Declaras <code>replicas: 6</code> y ese número se vigila de forma continua. Si la realidad se desvía, <b>se corrige sola</b>, sin que nadie ejecute nada.</p>
+    </div>
+    <div class="exp-card">
+      <h3>◆ Los Pods son desechables</h3>
+      <p>Nombre e IP cambian cada vez que se recrea un Pod. Por eso nada debe depender de un Pod concreto: <b>se identifica por labels</b>, no por nombre.</p>
+    </div>
+    <div class="exp-card">
+      <h3>◆ Cada pieza, su trabajo</h3>
+      <p>El <b>ReplicaSet</b> cuenta y repone Pods, <b>Kubernetes</b> elige el nodo donde arranca cada uno y ese nodo lo ejecuta. Ninguna pieza hace el trabajo de otra.</p>
+    </div>
+  </div>
+
+  <div class="section-title">◆ Conectividad IP — por qué nadie debe llamar a un Pod por su IP</div>
+  <ul class="points">
+    <li><b>Cada Pod tiene su propia IP</b> dentro del clúster, asignada al arrancar. Los contenedores de un mismo Pod comparten esa IP (se hablan por <code>localhost</code>); Pods distintos se comunican por sus IPs, estén en el mismo nodo o en otro.</li>
+    <li><b>Esa IP pertenece al Pod, no a la aplicación.</b> Cuando el Pod se recrea (fallo de nodo, actualización, rollback) recibe una IP nueva y, en un Deployment, también un nombre nuevo. Todo lo que apuntase a la IP anterior deja de funcionar.</li>
+    <li><b>Un Service es la dirección estable.</b> Ofrece una IP virtual fija (<b>ClusterIP</b>) y un nombre DNS (por ejemplo <code>web.default.svc</code>). Selecciona sus Pods por <b>label</b> y reparte el tráfico solo entre los que están <b>Ready</b>; <b>kube-proxy</b>, en cada nodo, aplica ese reparto. Los Pods entran y salen de la lista sin que el cliente lo note.</li>
+    <li><b>StatefulSet: el nombre se mantiene aunque cambie la IP.</b> Con un Service sin IP virtual (<i>headless</i>), cada Pod tiene su propio nombre DNS (<code>db-1.db</code>) que sigue apuntando a db-1 después de recrearlo.</li>
+    <li><b>Para operar:</b> <code>kubectl get pods -o wide</code> muestra la IP y el nodo de cada Pod, y <code>kubectl get endpoints web</code> indica a qué Pods está enviando tráfico un Service en este momento.</li>
+  </ul>
+
+  <div class="ipgrid">
+    <div class="boundary drk">
+      <div class="boundary-label">Antes</div>
+      <div class="ipflow">
+        <div class="ipnode client">Cliente</div>
+        <div class="iparrow">→</div>
+        <div class="ipnode svc">Service web<small>IP estable</small><code>10.96.0.15</code></div>
+        <div class="iparrow">→</div>
+        <div class="ippods">
+          <div class="chip">web-2kx7p<small>10.244.1.4</small></div>
+          <div class="chip">web-x4q2m<small>10.244.2.6</small></div>
+          <div class="chip">web-r7j3w<small>10.244.3.4</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="boundary">
+      <div class="boundary-label">Tras recrear un Pod</div>
+      <div class="boundary-meta">el Service <b>no cambia</b></div>
+      <div class="ipflow">
+        <div class="ipnode client">Cliente</div>
+        <div class="iparrow">→</div>
+        <div class="ipnode svc">Service web<small>IP estable</small><code>10.96.0.15</code></div>
+        <div class="iparrow">→</div>
+        <div class="ippods">
+          <div class="chip">web-2kx7p<small>10.244.1.4</small></div>
+          <div class="chip new">web-c2z6k<small><s>10.244.2.6</s> → 10.244.1.12</small></div>
+          <div class="chip">web-r7j3w<small>10.244.3.4</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="payoff-note">
+    <div class="payoff-note-label">REGLA PRÁCTICA</div>
+    <p>
+      Para llegar a una aplicación, apunta siempre al <b>Service</b> (su IP o su nombre DNS), nunca a la IP de un Pod:
+      esa IP dura lo que dure el Pod.
+    </p>
+  </div>
+
+  <footer class="nav">
+    <span>Serie Kubernetes</span>
+    <span>Resumen</span>
+  </footer>
+
+</div>
+
+<script>
+  var STEP_MS = 4200;
+
+  var SIMS = {
+    deploy: { desired: 6, steps: [
+      { title: '1 · Estado estable',
+        text: 'El Deployment pide <b>6 réplicas</b> y hay 6 Pods <b>Running</b>, repartidos entre los 3 nodos. El ReplicaSet cuenta 6 de 6: no hace nada.',
+        nodes: {},
+        pods: { p1:'running', p2:'running', p3:'running', p4:'running', p5:'running', p6:'running', n1:'hidden', n2:'hidden' } },
+      { title: '2 · Falla el nodo 2',
+        text: 'El nodo 2 deja de responder. El control plane lo marca como <b>NotReady</b> y el estado de sus Pods pasa a <b>Unknown</b>: no se sabe si siguen vivos.',
+        nodes: { node2:'down' },
+        pods: { p1:'running', p2:'running', p3:'unknown', p4:'unknown', p5:'running', p6:'running', n1:'hidden', n2:'hidden' } },
+      { title: '3 · Los Pods se dan por perdidos',
+        text: 'Agotado el tiempo de tolerancia, los Pods del nodo 2 se descartan. El ReplicaSet cuenta <b>4 de 6</b>: faltan 2 réplicas.',
+        nodes: { node2:'down' },
+        pods: { p1:'running', p2:'running', p3:'evicted', p4:'evicted', p5:'running', p6:'running', n1:'hidden', n2:'hidden' } },
+      { title: '4 · Se crean Pods nuevos',
+        text: 'El ReplicaSet crea <b>2 Pods nuevos</b> a partir de su plantilla. Kubernetes los asigna a nodos sanos (aquí, uno al nodo 1 y otro al nodo 3) y los arranca. Fíjate en que tienen <b>nombre e IP nuevos</b>.',
+        nodes: { node2:'down' },
+        pods: { p1:'running', p2:'running', p3:'evicted', p4:'evicted', p5:'running', p6:'running', n1:'creating', n2:'creating' } },
+      { title: '5 · Estado deseado restablecido',
+        text: 'Los 2 Pods nuevos pasan a <b>Running</b>: 6 de 6 otra vez, con el nodo 2 todavía caído. Eso sí, arrancan <b>en limpio</b>: los datos que los anteriores guardaban en su propio disco no pasan a ellos.',
+        nodes: { node2:'down' },
+        pods: { p1:'running', p2:'running', p3:'evicted', p4:'evicted', p5:'running', p6:'running', n1:'fresh', n2:'fresh' } },
+      { title: '6 · El nodo 2 se recupera',
+        text: 'El nodo vuelve a <b>Ready</b>, pero <b>vacío</b>: Kubernetes no devuelve los Pods a su nodo original. Quedará disponible para los próximos Pods que se programen.',
+        nodes: {},
+        pods: { p1:'running', p2:'running', p3:'hidden', p4:'hidden', p5:'running', p6:'running', n1:'fresh', n2:'fresh' } }
+    ] },
+
+    sts: { desired: 3, steps: [
+      { title: '1 · Estado estable',
+        text: 'El StatefulSet pide <b>3 réplicas</b>: db-0, db-1 y db-2, cada una con <b>su propia Memoria Persistente (PVC)</b> montada. La información que guarda cada Pod (sus datos) vive en su PVC, no en el Pod.',
+        nodes: {}, pods: { d0:'running', d1:'running', d2:'running' }, pvcs: { v0:'bound', v1:'bound', v2:'bound' } },
+      { title: '2 · Un Pod se pierde',
+        text: 'db-1 desaparece (por ejemplo, se elimina o falla de forma irrecuperable). <b>Su PVC no se toca</b>: los datos siguen ahí, solo que sin ningún Pod que los use.',
+        nodes: {}, pods: { d0:'running', d1:'evicted', d2:'running' }, pvcs: { v0:'bound', v1:'free', v2:'bound' } },
+      { title: '3 · Se recrea con el mismo nombre',
+        text: 'El StatefulSet crea un Pod nuevo que vuelve a llamarse <b>db-1</b> (un Deployment le habría puesto un nombre aleatorio). Cambia la <b>IP</b>, pero no la identidad.',
+        nodes: {}, pods: { d0:'running', d1:'creating', d2:'running' }, pvcs: { v0:'bound', v1:'free', v2:'bound' },
+        ips: { d1:'IP 10.244.2.19 · nueva' } },
+      { title: '4 · Reengancha su PVC',
+        text: 'db-1 monta de nuevo <b>PVC db-data-1</b> y arranca con sus datos intactos. Vuelven las 3 réplicas, con la misma identidad y la misma información.',
+        nodes: {}, pods: { d0:'running', d1:'fresh', d2:'running' }, pvcs: { v0:'bound', v1:'bound', v2:'bound' },
+        ips: { d1:'IP 10.244.2.19 · nueva' } },
+      { title: '5 · Cae el nodo 2',
+        text: 'Ahora falla el nodo entero. El control plane lo marca como <b>NotReady</b> y db-1 pasa a <b>Unknown</b>: no se sabe si sigue escribiendo en su PVC.',
+        nodes: { node2:'down' }, pods: { d0:'running', d1:'unknown', d2:'running' }, pvcs: { v0:'bound', v1:'bound', v2:'bound' },
+        ips: { d1:'IP 10.244.2.19 · nueva' } },
+      { title: '6 · Kubernetes espera, no improvisa',
+        text: 'Pasado el tiempo de tolerancia, db-1 queda en <b>Terminating</b>, pero el StatefulSet <b>no crea otro db-1</b> mientras no pueda confirmar que el original ha parado: dos Pods sobre el mismo PVC podrían corromper los datos. La réplica queda sin cubrir hasta que el nodo vuelve o alguien interviene. <b>Es una incidencia a vigilar.</b>',
+        nodes: { node2:'down' }, pods: { d0:'running', d1:'terminating', d2:'running' }, pvcs: { v0:'bound', v1:'wait', v2:'bound' },
+        ips: { d1:'IP 10.244.2.19 · nueva' } }
+    ] },
+
+    ds: { desired: 3, steps: [
+      { title: '1 · Un Pod en cada nodo',
+        text: 'El DaemonSet no cuenta réplicas: <b>reserva un Pod para cada nodo</b>. Con 3 nodos, hay 3 Pods.',
+        nodes: { node4:'absent' }, pods: { a1:'running', a2:'running', a3:'running', a4:'hidden' }, desired: 3 },
+      { title: '2 · Entra un nodo nuevo',
+        text: 'Se añade el <b>nodo 4</b> al clúster (por ejemplo, al ampliar capacidad). El DaemonSet lo detecta y pasa a querer <b>4 Pods</b>: falta el del nodo nuevo.',
+        nodes: {}, pods: { a1:'running', a2:'running', a3:'running', a4:'hidden' }, desired: 4 },
+      { title: '3 · Su Pod se crea solo',
+        text: 'Se crea un Pod en el nodo 4 <b>sin que nadie lo pida</b>: pertenecer al clúster es motivo suficiente.',
+        nodes: {}, pods: { a1:'running', a2:'running', a3:'running', a4:'creating' }, desired: 4 },
+      { title: '4 · Cobertura completa',
+        text: 'El agente del nodo 4 pasa a <b>Running</b>: 4 de 4. Todos los nodos ejecutan la misma pieza, sea cual sea (recogida de logs, métricas, red…).',
+        nodes: {}, pods: { a1:'running', a2:'running', a3:'running', a4:'fresh' }, desired: 4 },
+      { title: '5 · Cae el nodo 2',
+        text: 'El nodo 2 deja de responder y su Pod pasa a <b>Unknown</b>. El DaemonSet <b>no lo recrea en otro nodo</b>: los demás ya tienen el suyo y un segundo Pod en el mismo nodo no aportaría nada.',
+        nodes: { node2:'down' }, pods: { a1:'running', a2:'unknown', a3:'running', a4:'running' }, desired: 4 },
+      { title: '6 · El nodo 2 se recupera',
+        text: 'Al volver a <b>Ready</b>, el nodo recupera su Pod: 4 de 4. Un DaemonSet está ligado a <b>nodos</b>, no a un número fijo de réplicas.',
+        nodes: {}, pods: { a1:'running', a2:'running', a3:'running', a4:'running' }, desired: 4 }
+    ] }
+  };
+
+  function initSim(root){
+    var cfg = SIMS[root.getAttribute('data-sim')];
+    var podEls = root.querySelectorAll('[data-pod]');
+    var nodeEls = root.querySelectorAll('[data-node]');
+    var pvcEls = root.querySelectorAll('[data-pvc]');
+    var stepBtns = root.querySelectorAll('.step-btn');
+    var playBtn = root.querySelector('.ctl-btn');
+    var capTitle = root.querySelector('.cap-title');
+    var capText = root.querySelector('.cap-text');
+    var availEl = root.querySelector('.js-avail');
+    var desiredEl = root.querySelector('.js-desired');
+    var pillEl = root.querySelector('.js-avail-pill');
+    var defaultIp = {};
+    var i;
+    for (i = 0; i < podEls.length; i++) {
+      defaultIp[podEls[i].getAttribute('data-pod')] = podEls[i].querySelector('.pod-ip').textContent;
+    }
+    var current = 0, timer = null, playing = false;
+
+    function goTo(n){
+      current = n;
+      var s = cfg.steps[n];
+      var avail = 0, k, id, st;
+      for (k = 0; k < podEls.length; k++) {
+        id = podEls[k].getAttribute('data-pod');
+        st = s.pods[id] || 'hidden';
+        podEls[k].className = 'pod ' + st;
+        podEls[k].querySelector('.pod-ip').textContent = (s.ips && s.ips[id]) || defaultIp[id];
+        if (st === 'running' || st === 'fresh') { avail++; }
+      }
+      for (k = 0; k < nodeEls.length; k++) {
+        id = nodeEls[k].getAttribute('data-node');
+        st = s.nodes[id] || 'up';
+        nodeEls[k].className = 'node' + (st === 'down' ? ' down' : (st === 'absent' ? ' absent' : ''));
+      }
+      for (k = 0; k < pvcEls.length; k++) {
+        id = pvcEls[k].getAttribute('data-pvc');
+        pvcEls[k].className = 'pvc ' + ((s.pvcs && s.pvcs[id]) || 'bound');
+      }
+      var desired = (s.desired != null) ? s.desired : cfg.desired;
+      desiredEl.textContent = desired;
+      availEl.textContent = avail;
+      pillEl.className = 'counter-pill js-avail-pill' + (avail === desired ? ' ok' : '');
+      capTitle.textContent = s.title;
+      capText.innerHTML = s.text;
+      for (k = 0; k < stepBtns.length; k++) {
+        stepBtns[k].className = 'step-btn' + (k === n ? ' active' : '');
+      }
+    }
+
+    function schedule(){
+      clearTimeout(timer);
+      if (!playing) { return; }
+      timer = setTimeout(function(){
+        goTo((current + 1) % cfg.steps.length);
+        schedule();
+      }, STEP_MS);
+    }
+
+    function setPlaying(p){
+      playing = p;
+      playBtn.className = 'ctl-btn ' + (p ? 'playing' : 'paused');
+      playBtn.innerHTML = p
+        ? '<span class="ico">❚❚</span> Pausar'
+        : '<span class="ico">▶</span> Reproducir animación';
+      schedule();
+    }
+
+    playBtn.addEventListener('click', function(){ setPlaying(!playing); });
+    for (i = 0; i < stepBtns.length; i++) {
+      stepBtns[i].addEventListener('click', function(){
+        goTo(parseInt(this.getAttribute('data-step'), 10));
+        setPlaying(false);
+      });
+    }
+
+    goTo(0);
+    setPlaying(false);
+  }
+
+  var allSims = document.querySelectorAll('.sim');
+  for (var q = 0; q < allSims.length; q++) { initSim(allSims[q]); }
+</script>
+</body>
+</html>

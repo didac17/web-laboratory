@@ -1,0 +1,80 @@
+/* Laboratorio de Diego Gabriel Martínez: estilo de documentos de la marca dgm. */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root{
+  color-scheme: light;
+  --surface:#ffffff; --ink:#000000; --ink-muted:#5e5e5e;
+  --black:#000000; --white:#ffffff;
+  --blue:#0066ff; --green:#00bf63;
+  --yellow:#ffb800; --orange:#ff8200; --red:#d50f0f;
+  --panel:#f5f8ff; --line:#d3dcec;
+  --tint-blue:#e8f0ff; --tint-green:#e3f7ec;
+  --sans: Montserrat, system-ui, sans-serif;
+}
+
+*{ box-sizing: border-box; margin: 0; padding: 0; }
+html{ background: var(--surface); }
+body{ font-family: var(--sans); color: var(--ink); background: var(--surface); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a{ color: var(--blue); text-underline-offset: 3px; }
+img, svg{ display: block; max-width: 100%; }
+.wrap{ max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* Cabecera del sitio */
+.site-head{ border-bottom: 1px solid var(--line); }
+.site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.site-head .logo img{ height: 28px; width: auto; }
+.site-nav{ display: flex; gap: 22px; font-weight: 600; font-size: 14px; }
+.site-nav a{ color: var(--ink); text-decoration: none; }
+.site-nav a:hover{ color: var(--blue); }
+
+/* Portada */
+.hero{ padding: 56px 0 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.tag{ display: inline-block; background: var(--blue); color: var(--white); font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 22px; margin-bottom: 18px; }
+h1{ font-size: clamp(32px, 5vw, 46px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.lead{ color: var(--ink-muted); font-size: 18px; margin-top: 18px; max-width: 34em; }
+.hero-fig{ background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.hero-fig figcaption, .fig-cap{ font-size: 13px; color: var(--ink-muted); margin-top: 10px; }
+
+.section{ padding: 32px 0; }
+.section-title{ color: var(--blue); font-size: 24px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; }
+.section-intro{ color: var(--ink-muted); margin-bottom: 24px; max-width: 46em; }
+
+.cards{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.card{ background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.card-art{ border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--white); }
+.card h3{ font-size: 21px; font-weight: 800; line-height: 1.25; }
+.card p{ color: var(--ink-muted); font-size: 15px; }
+.chips{ display: flex; flex-wrap: wrap; gap: 6px; }
+.chip{ font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: var(--white); border: 1px solid var(--line); color: var(--ink); }
+.btn{ align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 8px; background: var(--blue); color: var(--white); font-weight: 700; font-size: 14px; text-decoration: none; padding: 11px 20px; border-radius: 22px; }
+.btn:hover{ filter: brightness(1.08); }
+.soon{ border-style: dashed; background: var(--white); }
+.soon .btn{ background: var(--panel); color: var(--ink-muted); border: 1px dashed var(--line); pointer-events: none; }
+
+.closing{ background: var(--black); color: var(--white); border-radius: 16px; padding: 28px; margin: 24px 0 48px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.closing h2{ font-size: 22px; font-weight: 800; }
+.closing p{ color: var(--white); opacity: .85; font-size: 15px; margin-top: 4px; }
+.closing .btn{ margin-top: 0; background: var(--white); color: var(--ink); }
+
+/* Páginas legales */
+.legal{ padding: 48px 0 56px; max-width: 760px; }
+.legal .eyebrow{ color: var(--blue); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+.legal h1{ font-size: clamp(28px, 4vw, 38px); }
+.legal .updated{ color: var(--ink-muted); font-size: 14px; margin: 12px 0 28px; }
+.legal h2{ color: var(--blue); font-size: 19px; font-weight: 800; margin: 28px 0 8px; }
+.legal p, .legal li{ margin-bottom: 10px; }
+.legal ul{ padding-left: 22px; }
+.legal .note{ background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+
+/* Pie */
+.site-foot{ border-top: 1px solid var(--line); padding: 22px 0 32px; font-size: 14px; color: var(--ink-muted); }
+.site-foot .wrap{ display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.site-foot a{ color: var(--ink); font-weight: 600; text-decoration: none; margin-left: 16px; }
+.site-foot a:first-child{ margin-left: 0; }
+.site-foot a:hover{ color: var(--blue); }
+
+@media (max-width: 760px){
+  .hero{ grid-template-columns: 1fr; padding-top: 36px; gap: 28px; }
+  .cards{ grid-template-columns: 1fr; }
+  .site-nav{ gap: 14px; font-size: 13px; }
+}
