@@ -89,6 +89,20 @@ sup{color:var(--blue);font-weight:700;font-size:13px;line-height:0}
 .lab-bar nav a[aria-current] b{ color:var(--white); }
 .lab-bar nav a.lb-x{ color:var(--blue); }
 @media (min-width:820px){ .lab-bar nav{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.lab-bar .lb-h{ flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:12px; }
+.lab-bar .lb-h:hover{ background:var(--panel); }
+.lab-bar .lb-h svg{ width:auto; height:28px; display:block; }
+.lab-bar .lb-f{ flex:none; display:flex; align-items:center; gap:10px; }
+.lab-bar .lb-f i{ width:9px; height:9px; border:solid currentColor; border-width:0 3px 3px 0; transform:rotate(45deg) translate(-2px,-2px); }
+.lab-bar .lb-f svg{ display:none; width:20px; height:20px; }
+.lab-bar .lb-f[aria-expanded=true]{ background:var(--blue); color:var(--white); }
+.lab-bar .lb-t[aria-expanded=true]{ border-color:var(--blue); }
+.lab-bar nav.lb-w{ gap:14px 20px; align-items:start; }
+.lab-bar nav.lb-w strong{ display:block; padding:6px 14px; font-size:15px; font-weight:800; color:var(--blue); }
+.lab-bar nav.lb-w img{ width:28px; height:28px; flex:none; }
+.lab-bar nav.lb-w .lb-m{ display:flex; flex-wrap:wrap; gap:4px; border-top:1px solid var(--line); padding-top:8px; }
+@media (min-width:820px){ .lab-bar nav.lb-w{ grid-template-columns:repeat(3,minmax(0,1fr)); } .lab-bar nav.lb-w .lb-m{ grid-column:1/-1; } }
+@media (max-width:640px){ .lab-bar > div{ padding:7px 12px; gap:6px; } .lab-bar .lb-f{ width:44px; padding:0; justify-content:center; } .lab-bar .lb-f span, .lab-bar .lb-f i{ display:none; } .lab-bar .lb-f svg{ display:block; } .lab-bar .lb-p{ display:none; } .lab-bar .lb-t{ padding:0 12px; gap:7px; } }
 @media print{ .lab-bar{ display:none; } }
 @media (prefers-reduced-motion:reduce){ .lab-bar{ transition:none; } }
 .lab-foot{ align-self:stretch; max-width:1040px; width:100%; margin:56px auto 0; padding-top:20px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24px; font:500 14px/1.6 Montserrat,system-ui,sans-serif; color:var(--ink-muted); }
@@ -396,25 +410,32 @@ $('go').onclick=()=>{if(n<N)n++;draw()};$('rs').onclick=()=>{n=0;draw()};draw();
 </script>
 <!-- Menú de partes de Laboratory -->
 <footer class="lab-foot"><span>© 2026 Diego Gabriel Martínez</span><span><a href="https://laboratory.click/#formaciones">Más formaciones</a><a href="https://laboratory.click/contacto">Contacto</a><a href="https://laboratory.click/privacidad-web">Privacidad y datos</a><a href="https://laboratory.click/aviso-legal">Aviso legal</a></span></footer>
-<div class="lab-bar" role="region" aria-label="Partes de la formación"><div><button type="button" class="lb-t" aria-expanded="false"><b></b><span></span><i aria-hidden="true"></i></button><button type="button" class="lb-n" aria-label="Parte anterior">←</button><button type="button" class="lb-n" aria-label="Parte siguiente">→</button></div><nav aria-label="Partes" hidden></nav></div>
+<div class="lab-bar" role="region" aria-label="Navegación"><div><a class="lb-h" href="https://laboratory.click/" aria-label="Laboratory, inicio" title="Inicio"><svg viewBox="0 0 84 76" aria-hidden="true"><path fill="var(--red)" d="M0 0h23v23H0z"/><path fill="var(--orange)" d="M0 25.600h23v23H0z"/><path fill="var(--yellow)" d="M0 51.200h23v23H0z"/><path fill="var(--green)" d="M25.600 51.200h23v23h-23z"/><circle cx="68" cy="61" r="13" fill="var(--blue)"/></svg></a><button type="button" class="lb-f" aria-expanded="false" aria-label="Formaciones"><span>Formaciones</span><i aria-hidden="true"></i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><button type="button" class="lb-t" aria-expanded="false"><b></b><span></span><i aria-hidden="true"></i></button><button type="button" class="lb-n lb-p" aria-label="Parte anterior">←</button><button type="button" class="lb-n" aria-label="Parte siguiente">→</button></div><nav class="lb-l" aria-label="Partes" hidden></nav><nav class="lb-w" aria-label="Formaciones" hidden><div><strong>Inteligencia artificial</strong><a href="https://laboratory.click/formaciones/ai-engineering"><img src="https://laboratory.click/marca/iconos/ia.svg" alt="" width="28" height="28" onerror="this.remove()">AI Engineering</a></div><div><strong>Contenedores y nube</strong><a href="https://laboratory.click/formaciones/docker"><img src="https://laboratory.click/marca/iconos/docker.svg" alt="" width="28" height="28" onerror="this.remove()">Docker</a><a href="https://laboratory.click/formaciones/kubernetes"><img src="https://laboratory.click/marca/iconos/kubernetes.svg" alt="" width="28" height="28" onerror="this.remove()">Kubernetes</a><a href="https://laboratory.click/formaciones/google-cloud"><img src="https://laboratory.click/marca/iconos/nube.svg" alt="" width="28" height="28" onerror="this.remove()">Google Cloud</a></div><div><strong>Redes y comunicaciones</strong><a href="https://laboratory.click/formaciones/ftth"><img src="https://laboratory.click/marca/iconos/fibra.svg" alt="" width="28" height="28" onerror="this.remove()">Redes FTTH</a><a href="https://laboratory.click/formaciones/5g"><img src="https://laboratory.click/marca/iconos/comunicaciones.svg" alt="" width="28" height="28" onerror="this.remove()">Redes 5G</a></div><div class="lb-m"><a class="lb-x" href="https://laboratory.click/">Inicio</a><a class="lb-x" href="https://laboratory.click/contacto">Contacto</a><a class="lb-x" href="https://diegogabrielmartinez.com">Sobre mí</a></div></nav></div>
 <script>(function(){
-var bar=document.querySelector('.lab-bar'),t=bar.querySelector('.lb-t'),nav=bar.querySelector('nav'),b=bar.querySelectorAll('.lb-n'),cur=-1,off=78;
+var bar=document.querySelector('.lab-bar'),t=bar.querySelector('.lb-t'),nav=bar.querySelector('.lb-l'),f=bar.querySelector('.lb-f'),web=bar.querySelector('.lb-w'),listo=false,b=bar.querySelectorAll('.lb-n'),cur=-1,off=78;
 var P=[].slice.call(document.querySelectorAll('h2, .section-title, .viz-caption')).map(function(h){return{h:h,e:h.closest('.part')||h,n:h.textContent.replace(/^[\s◆]+/,'').trim()}});
 if(P.length<2){bar.remove();return}
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function go(y){open(false);window.scrollTo({top:y,behavior:calm?'auto':'smooth'})}
+function go(y){open(0);window.scrollTo({top:y,behavior:calm?'auto':'smooth'})}
 function top(i){return P[i].e.getBoundingClientRect().top+window.scrollY-off}
-function open(v){nav.hidden=!v;t.setAttribute('aria-expanded',v)}
+function open(v){nav.hidden=v!==1;web.hidden=v!==2;t.setAttribute('aria-expanded',v===1);f.setAttribute('aria-expanded',v===2);if(v===2)lista()}
+function marca(){var p=location.pathname.replace(/\.html$/,'');[].forEach.call(web.querySelectorAll('a'),function(a){if(p.indexOf('/formaciones/')===0&&new URL(a.href).pathname===p)a.setAttribute('aria-current','page')})}
+/* En la web, la lista se toma del menú de la portada, para que esté siempre al día. */
+function lista(){if(listo)return;listo=true;marca();if(location.hostname.replace('www.','')!=='laboratory.click')return;
+fetch('/').then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html'),g=[].slice.call(d.querySelectorAll('.menu-area'));if(!g.length)return;
+[].forEach.call(web.querySelectorAll('div:not(.lb-m)'),function(x){x.remove()});var m=web.querySelector('.lb-m');
+g.forEach(function(x){var o=document.createElement('div'),n=document.createElement('strong');n.textContent=x.querySelector('a').textContent;o.append(n);[].forEach.call(x.querySelectorAll('li a'),function(a){o.append(document.importNode(a,true))});web.insertBefore(o,m)});marca()}).catch(function(){})}
 P.forEach(function(p,i){var a=document.createElement('a'),k=document.createElement('b');a.href='#';k.textContent=i+1;a.append(k,p.n);a.onclick=function(e){e.preventDefault();go(top(i))};nav.append(a)});
 var up=document.createElement('a');up.href='#';up.className='lb-x';up.textContent='↑ Inicio de la página';up.onclick=function(e){e.preventDefault();go(0)};nav.append(up);
-var out=document.createElement('a');out.href='https://laboratory.click/#formaciones';out.className='lb-x';out.textContent='Todas las formaciones';nav.append(out);
-function paint(){var i=-1;P.forEach(function(p,k){if(p.e.getBoundingClientRect().top<=off+12)i=k});bar.classList.toggle('on',i>=0);if(i<0)open(false);
+function paint(){var i=-1;P.forEach(function(p,k){if(p.e.getBoundingClientRect().top<=off+12)i=k});if(i<0&&!nav.hidden)open(0);bar.classList.toggle('on',i>=0||!web.hidden);if(i<0&&cur!==-1||i<0&&!t.children[1].textContent){cur=-1;t.children[0].textContent='';t.children[1].textContent='Partes de la formación';b[1].disabled=false;[].forEach.call(nav.querySelectorAll('[aria-current]'),function(a){a.removeAttribute('aria-current')})}
 if(i!==cur&&i>=0){cur=i;t.children[0].textContent=(i+1)+' / '+P.length;t.children[1].textContent=P[i].n;[].forEach.call(nav.querySelectorAll('a:not(.lb-x)'),function(a,k){k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});b[1].disabled=i===P.length-1}}
-t.onclick=function(){open(nav.hidden)};
+t.onclick=function(){open(nav.hidden?1:0);paint()};
+f.onclick=function(){open(web.hidden?2:0);paint()};
+var cab=document.querySelector('.lab-head a[href$="#formaciones"]');if(cab)cab.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();open(2);paint();f.focus()});
 b[0].onclick=function(){var y=top(cur);go(cur>0&&window.scrollY-y<60?top(cur-1):y-1<window.scrollY-60?y:0)};
 b[1].onclick=function(){go(top(cur+1))};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!nav.hidden){open(false);t.focus()}});
-document.addEventListener('click',function(e){if(!bar.contains(e.target))open(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!(nav.hidden&&web.hidden)){(web.hidden?t:f).focus();open(0);paint()}});
+document.addEventListener('click',function(e){if(!bar.contains(e.target)&&!(nav.hidden&&web.hidden)){open(0);paint()}});
 addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
 })();</script>
 <!-- Fin del menú de partes -->
