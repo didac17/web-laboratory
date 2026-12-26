@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redes y comunicaciones · Laboratory</title>
+<meta name="description" content="Formaciones de Laboratory sobre redes y comunicaciones: Redes FTTH, Redes 5G.">
+<link rel="icon" href="/marca/favicon-laboratory-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/marca/favicon-laboratory-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/marca/favicon-laboratory-180.png">
+<link rel="stylesheet" href="/css/laboratorio.css?v=3">
+<script src="/js/menu.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo logo-lab" href="/" aria-label="Laboratory, inicio"><img src="/marca/logo-laboratory-letra-negra.svg" alt="Laboratory" width="584" height="112"></a>
+    <nav class="site-nav" aria-label="Principal">
+      <details class="menu">
+        <summary><span class="d">Formaciones</span><span class="m">Menú</span></summary>
+        <div class="menu-panel"><div class="wrap">
+          <div class="menu-area"><a href="/inteligencia-artificial">Inteligencia artificial</a><ul><li><a href="/formaciones/ai-engineering"><img src="/marca/iconos/ia.svg" alt="" width="28" height="28">AI Engineering</a></li></ul></div>
+          <div class="menu-area"><a href="/contenedores-y-nube">Contenedores y nube</a><ul><li><a href="/formaciones/docker"><img src="/marca/iconos/docker.svg" alt="" width="28" height="28">Docker</a></li><li><a href="/formaciones/kubernetes"><img src="/marca/iconos/kubernetes.svg" alt="" width="28" height="28">Kubernetes</a></li><li><a href="/formaciones/google-cloud"><img src="/marca/iconos/nube.svg" alt="" width="28" height="28">Google Cloud</a></li></ul></div>
+          <div class="menu-area"><a href="/redes">Redes y comunicaciones</a><ul><li><a href="/formaciones/ftth"><img src="/marca/iconos/fibra.svg" alt="" width="28" height="28">Redes FTTH</a></li><li><a href="/formaciones/5g"><img src="/marca/iconos/comunicaciones.svg" alt="" width="28" height="28">Redes 5G</a></li></ul></div>
+          <div class="menu-more"><a href="/">Portada</a><a href="/contacto">Contacto</a><a href="https://diegogabrielmartinez.com">Sobre mí</a></div>
+        </div></div>
+      </details>
+      <a class="d" href="/contacto">Contacto</a>
+      <a class="d" href="https://diegogabrielmartinez.com">Sobre mí</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="crumb"><a href="/">← Portada</a></p>
+  <section class="area-head">
+    <h1>Redes y comunicaciones</h1>
+    <p class="lead">Cómo llega la conexión a cada usuario, por fibra y por radio.</p>
+    <nav class="tabs" aria-label="Áreas"><a href="/inteligencia-artificial">Inteligencia artificial</a><a href="/contenedores-y-nube">Contenedores y nube</a><a href="/redes" aria-current="page">Redes y comunicaciones</a></nav>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="cards">
+      <article class="card">
+        <div class="card-art">
+          <svg viewBox="0 0 480 170" role="img" aria-label="La OLT de la central reparte la señal de una fibra entre varias viviendas mediante un divisor óptico">
+            <g font-family="Montserrat, sans-serif" font-weight="700" stroke="var(--black)" stroke-width="2" stroke-linejoin="round">
+              <path d="M152 72H226" stroke="var(--blue)" stroke-width="3" fill="none"/>
+              <rect x="72" y="40" width="80" height="64" rx="10" fill="var(--blue)"/><text x="112" y="78" text-anchor="middle" fill="var(--white)" stroke="none" font-size="16">OLT</text>
+              <path d="M228 72L262 48V96Z" fill="var(--blue)"/><text x="244" y="128" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="14">divisor</text>
+              <path d="M352 28l14 -11 14 11v17h-28z" fill="var(--green)"/><path d="M262 58L346 36" stroke="var(--blue)" stroke-width="3" fill="none"/><path d="M352 66l14 -11 14 11v17h-28z" fill="var(--orange)"/><path d="M262 68L346 74" stroke="var(--blue)" stroke-width="3" fill="none"/><path d="M352 104l14 -11 14 11v17h-28z" fill="var(--yellow)"/><path d="M262 76L346 112" stroke="var(--blue)" stroke-width="3" fill="none"/><path d="M352 142l14 -11 14 11v17h-28z" fill="var(--tint-blue)"/><path d="M262 86L346 150" stroke="var(--blue)" stroke-width="3" fill="none"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-head"><img src="/marca/iconos/fibra.svg" alt="" width="48" height="48"><h2>Redes FTTH con GPON</h2></div>
+        <p>Cómo llega la fibra de la central a la vivienda: OLT, divisores, turnos de subida, potencia óptica, ONT, NAT y CGNAT, con una calculadora de pérdidas y un simulador de averías.</p>
+        <div class="chips"><span class="chip">Fibra óptica</span><span class="chip">GPON</span><span class="chip">CGNAT</span><span class="chip">Diagnóstico</span></div>
+        <a class="btn" href="/formaciones/ftth">Abrir formación →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-art">
+          <svg viewBox="0 0 480 170" role="img" aria-label="Varios móviles conectados por radio a una estación base, unida al Core 5G">
+            <g font-family="Montserrat, sans-serif" font-weight="700" stroke="var(--black)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M184 150L200 66M232 150L216 66M189 124H227M195 94H221" fill="none" stroke-width="3"/>
+              <rect x="192" y="34" width="12" height="36" rx="3" fill="var(--blue)"/><rect x="212" y="34" width="12" height="36" rx="3" fill="var(--blue)"/>
+              <path d="M178 38a20 20 0 0 0 0 28M166 30a34 34 0 0 0 0 44M238 38a20 20 0 0 1 0 28M250 30a34 34 0 0 1 0 44" fill="none" stroke="var(--blue)" stroke-width="3"/>
+              <rect x="56" y="64" width="20" height="36" rx="4" fill="var(--yellow)"/><rect x="96" y="110" width="20" height="36" rx="4" fill="var(--green)"/><rect x="124" y="54" width="20" height="36" rx="4" fill="var(--orange)"/>
+              <path d="M230 126H324" stroke="var(--blue)" stroke-width="3"/>
+              <rect x="326" y="100" width="92" height="50" rx="10" fill="var(--blue)"/><text x="372" y="131" text-anchor="middle" fill="var(--white)" stroke="none" font-size="16">Core</text>
+            </g>
+          </svg>
+        </div>
+        <div class="card-head"><img src="/marca/iconos/comunicaciones.svg" alt="" width="48" height="48"><h2>Redes 5G</h2></div>
+        <p>De la antena al Core: estación base, bandas, reparto de la radio, OFDM, handover, SIM, slicing y redes privadas, con simuladores de cada parte y un diagnóstico de averías.</p>
+        <div class="chips"><span class="chip">RAN</span><span class="chip">OFDM</span><span class="chip">Core 5G</span><span class="chip">Redes privadas</span></div>
+        <a class="btn" href="/formaciones/5g">Abrir formación →</a>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap cols">
+    <div><a class="logo-lab" href="/" aria-label="Laboratory, inicio"><img src="/marca/logo-laboratory-letra-negra.svg" alt="Laboratory" width="584" height="112"></a><p>© 2026 Diego Gabriel Martínez</p></div>
+    <div><strong>Formaciones</strong><ul><li><a href="/inteligencia-artificial">Inteligencia artificial</a></li><li><a href="/contenedores-y-nube">Contenedores y nube</a></li><li><a href="/redes">Redes y comunicaciones</a></li></ul></div>
+    <div><strong>Esta web</strong><ul><li><a href="/contacto">Contacto</a></li><li><a href="/privacidad-web">Privacidad y datos</a></li><li><a href="/aviso-legal">Aviso legal</a></li></ul></div>
+    <div><strong>Aplicación personal</strong><ul><li><a href="/privacidad">Política de privacidad</a></li><li><a href="/condiciones">Condiciones del servicio</a></li></ul></div>
+  </div>
+</footer>
+
+</body>
+</html>

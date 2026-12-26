@@ -99,6 +99,35 @@ td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
 .lab-head span a{ color:var(--ink); font-size:14px; font-weight:600; text-decoration:none; }
 .lab-head span a:hover{ color:var(--blue); }
 @media (max-width:760px){ .lab-head .lab-logo svg{ height:28px; } .lab-head span{ gap:14px; } .lab-head span a{ font-size:13px; } }
+
+/* Menú de partes de Laboratory */
+.lab-bar{ position:fixed; z-index:60; top:0; left:0; right:0; background:var(--white); border-bottom:1px solid var(--line); transform:translateY(-110%); visibility:hidden; transition:transform .2s,visibility .2s; font-family:Montserrat,system-ui,sans-serif; }
+.lab-bar.on{ transform:none; visibility:visible; }
+.lab-bar > div{ max-width:1040px; margin:0 auto; padding:7px 20px; display:flex; align-items:center; gap:8px; box-sizing:content-box; width:auto; }
+.lab-bar button{ font:700 14px/1.25 Montserrat,system-ui,sans-serif; min-height:44px; border-radius:22px; border:2px solid var(--blue); background:var(--white); color:var(--blue); cursor:pointer; padding:0 16px; margin:0; }
+.lab-bar .lb-t{ flex:1; min-width:0; display:flex; align-items:center; gap:10px; text-align:left; color:var(--ink); border-color:var(--line); }
+.lab-bar .lb-t b{ flex:none; color:var(--blue); font-weight:800; }
+.lab-bar .lb-t span{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lab-bar .lb-t i{ flex:none; width:9px; height:9px; border:solid var(--blue); border-width:0 3px 3px 0; transform:rotate(45deg) translate(-2px,-2px); }
+.lab-bar .lb-n{ flex:none; width:44px; padding:0; font-size:19px; }
+.lab-bar button:disabled{ opacity:.35; cursor:default; }
+.lab-bar button:focus-visible, .lab-bar a:focus-visible{ outline:3px solid var(--black); outline-offset:2px; }
+.lab-bar nav{ max-width:1040px; margin:0 auto; padding:4px 20px 18px; max-height:calc(100vh - 70px); overflow-y:auto; display:grid; gap:4px; grid-template-columns:minmax(0,1fr); }
+.lab-bar nav[hidden]{ display:none; }
+.lab-bar nav a{ display:flex; gap:12px; align-items:center; min-height:44px; padding:6px 14px; border-radius:12px; color:var(--ink); text-decoration:none; font-size:15px; font-weight:600; line-height:1.3; }
+.lab-bar nav a b{ flex:none; min-width:22px; color:var(--blue); font-weight:800; }
+.lab-bar nav a:hover{ background:var(--panel); }
+.lab-bar nav a[aria-current]{ background:var(--blue); color:var(--white); }
+.lab-bar nav a[aria-current] b{ color:var(--white); }
+.lab-bar nav a.lb-x{ color:var(--blue); }
+@media (min-width:820px){ .lab-bar nav{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media print{ .lab-bar{ display:none; } }
+@media (prefers-reduced-motion:reduce){ .lab-bar{ transition:none; } }
+.lab-foot{ align-self:stretch; max-width:1040px; width:100%; margin:56px auto 0; padding-top:20px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24px; font:500 14px/1.6 Montserrat,system-ui,sans-serif; color:var(--ink-muted); }
+.lab-foot span:last-child{ display:flex; flex-wrap:wrap; gap:6px 18px; }
+.lab-foot a{ color:var(--ink); font-weight:600; text-decoration:none; }
+.lab-foot a:hover{ color:var(--blue); }
+/* Fin del menú de partes */
 </style>
 </head>
 <body>
@@ -599,5 +628,29 @@ td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
   go(1);
 })();
 </script>
+<!-- Menú de partes de Laboratory -->
+<footer class="lab-foot"><span>© 2026 Diego Gabriel Martínez</span><span><a href="https://laboratory.click/#formaciones">Más formaciones</a><a href="https://laboratory.click/contacto">Contacto</a><a href="https://laboratory.click/privacidad-web">Privacidad y datos</a><a href="https://laboratory.click/aviso-legal">Aviso legal</a></span></footer>
+<div class="lab-bar" role="region" aria-label="Partes de la formación"><div><button type="button" class="lb-t" aria-expanded="false"><b></b><span></span><i aria-hidden="true"></i></button><button type="button" class="lb-n" aria-label="Parte anterior">←</button><button type="button" class="lb-n" aria-label="Parte siguiente">→</button></div><nav aria-label="Partes" hidden></nav></div>
+<script>(function(){
+var bar=document.querySelector('.lab-bar'),t=bar.querySelector('.lb-t'),nav=bar.querySelector('nav'),b=bar.querySelectorAll('.lb-n'),cur=-1,off=78;
+var P=[].slice.call(document.querySelectorAll('h2, .section-title, .viz-caption')).map(function(h){return{h:h,e:h.closest('.part')||h,n:h.textContent.replace(/^[\s◆]+/,'').trim()}});
+if(P.length<2){bar.remove();return}
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(y){open(false);window.scrollTo({top:y,behavior:calm?'auto':'smooth'})}
+function top(i){return P[i].e.getBoundingClientRect().top+window.scrollY-off}
+function open(v){nav.hidden=!v;t.setAttribute('aria-expanded',v)}
+P.forEach(function(p,i){var a=document.createElement('a'),k=document.createElement('b');a.href='#';k.textContent=i+1;a.append(k,p.n);a.onclick=function(e){e.preventDefault();go(top(i))};nav.append(a)});
+var up=document.createElement('a');up.href='#';up.className='lb-x';up.textContent='↑ Inicio de la página';up.onclick=function(e){e.preventDefault();go(0)};nav.append(up);
+var out=document.createElement('a');out.href='https://laboratory.click/#formaciones';out.className='lb-x';out.textContent='Todas las formaciones';nav.append(out);
+function paint(){var i=-1;P.forEach(function(p,k){if(p.e.getBoundingClientRect().top<=off+12)i=k});bar.classList.toggle('on',i>=0);if(i<0)open(false);
+if(i!==cur&&i>=0){cur=i;t.children[0].textContent=(i+1)+' / '+P.length;t.children[1].textContent=P[i].n;[].forEach.call(nav.querySelectorAll('a:not(.lb-x)'),function(a,k){k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});b[1].disabled=i===P.length-1}}
+t.onclick=function(){open(nav.hidden)};
+b[0].onclick=function(){var y=top(cur);go(cur>0&&window.scrollY-y<60?top(cur-1):y-1<window.scrollY-60?y:0)};
+b[1].onclick=function(){go(top(cur+1))};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!nav.hidden){open(false);t.focus()}});
+document.addEventListener('click',function(e){if(!bar.contains(e.target))open(false)});
+addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
+})();</script>
+<!-- Fin del menú de partes -->
 </body>
 </html>

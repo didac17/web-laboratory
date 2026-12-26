@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contenedores y nube · Laboratory</title>
+<meta name="description" content="Formaciones de Laboratory sobre contenedores y nube: Docker, Kubernetes, Google Cloud.">
+<link rel="icon" href="/marca/favicon-laboratory-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/marca/favicon-laboratory-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/marca/favicon-laboratory-180.png">
+<link rel="stylesheet" href="/css/laboratorio.css?v=3">
+<script src="/js/menu.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo logo-lab" href="/" aria-label="Laboratory, inicio"><img src="/marca/logo-laboratory-letra-negra.svg" alt="Laboratory" width="584" height="112"></a>
+    <nav class="site-nav" aria-label="Principal">
+      <details class="menu">
+        <summary><span class="d">Formaciones</span><span class="m">Menú</span></summary>
+        <div class="menu-panel"><div class="wrap">
+          <div class="menu-area"><a href="/inteligencia-artificial">Inteligencia artificial</a><ul><li><a href="/formaciones/ai-engineering"><img src="/marca/iconos/ia.svg" alt="" width="28" height="28">AI Engineering</a></li></ul></div>
+          <div class="menu-area"><a href="/contenedores-y-nube">Contenedores y nube</a><ul><li><a href="/formaciones/docker"><img src="/marca/iconos/docker.svg" alt="" width="28" height="28">Docker</a></li><li><a href="/formaciones/kubernetes"><img src="/marca/iconos/kubernetes.svg" alt="" width="28" height="28">Kubernetes</a></li><li><a href="/formaciones/google-cloud"><img src="/marca/iconos/nube.svg" alt="" width="28" height="28">Google Cloud</a></li></ul></div>
+          <div class="menu-area"><a href="/redes">Redes y comunicaciones</a><ul><li><a href="/formaciones/ftth"><img src="/marca/iconos/fibra.svg" alt="" width="28" height="28">Redes FTTH</a></li><li><a href="/formaciones/5g"><img src="/marca/iconos/comunicaciones.svg" alt="" width="28" height="28">Redes 5G</a></li></ul></div>
+          <div class="menu-more"><a href="/">Portada</a><a href="/contacto">Contacto</a><a href="https://diegogabrielmartinez.com">Sobre mí</a></div>
+        </div></div>
+      </details>
+      <a class="d" href="/contacto">Contacto</a>
+      <a class="d" href="https://diegogabrielmartinez.com">Sobre mí</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="crumb"><a href="/">← Portada</a></p>
+  <section class="area-head">
+    <h1>Contenedores y nube</h1>
+    <p class="lead">Cómo se empaquetan, despliegan y organizan los servicios, en un servidor propio o en la nube.</p>
+    <nav class="tabs" aria-label="Áreas"><a href="/inteligencia-artificial">Inteligencia artificial</a><a href="/contenedores-y-nube" aria-current="page">Contenedores y nube</a><a href="/redes">Redes y comunicaciones</a></nav>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="cards">
+      <article class="card">
+        <div class="card-art">
+          <svg viewBox="0 0 480 170" role="img" aria-label="Internet llega a Traefik, que reparte las peticiones entre los contenedores de un servidor">
+            <g font-family="Montserrat, sans-serif" font-weight="700" stroke="var(--black)" stroke-width="2">
+              <rect x="16" y="58" width="92" height="54" rx="12" fill="var(--panel)"/><text x="62" y="90" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="14">Internet</text><path d="M108 85 H142" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M134 78 L143 85 L134 92" fill="none" stroke="var(--blue)" stroke-width="3"/>
+              <rect x="126" y="12" width="338" height="146" rx="16" fill="none" stroke-dasharray="7 5"/>
+              <rect x="148" y="56" width="104" height="58" rx="12" fill="var(--blue)"/><text x="200" y="90" text-anchor="middle" fill="var(--white)" stroke="none" font-size="15">Traefik</text><path d="M252 72 L308 46" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M298 43 L309 45 L303 55" fill="none" stroke="var(--blue)" stroke-width="3"/>
+              <rect x="314" y="24" width="130" height="34" rx="9" fill="var(--yellow)"/><path d="M324 32 V50 M434 32 V50" fill="none"/><text x="379" y="46" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="14">tienda</text><path d="M252 85 H306" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M298 78 L307 85 L298 92" fill="none" stroke="var(--blue)" stroke-width="3"/>
+              <rect x="314" y="68" width="130" height="34" rx="9" fill="var(--green)"/><path d="M324 76 V94 M434 76 V94" fill="none"/><text x="379" y="90" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="14">blog</text><path d="M252 98 L308 124" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M303 115 L309 125 L298 127" fill="none" stroke="var(--blue)" stroke-width="3"/>
+              <rect x="314" y="112" width="130" height="34" rx="9" fill="var(--orange)"/><path d="M324 120 V138 M434 120 V138" fill="none"/><text x="379" y="134" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="14">chat</text>
+            </g>
+          </svg>
+        </div>
+        <div class="card-head"><img src="/marca/iconos/docker.svg" alt="" width="48" height="48"><h2>Despliegue de servicios con Docker</h2></div>
+        <p>Cómo se ponen varios servicios en un mismo servidor: imágenes, contenedores, Compose, redes, rutas con Traefik, datos y copias, con una petición seguida paso a paso y un diagnóstico por capas.</p>
+        <div class="chips"><span class="chip">Contenedores</span><span class="chip">Compose</span><span class="chip">Redes</span><span class="chip">Traefik</span></div>
+        <a class="btn" href="/formaciones/docker">Abrir formación →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-art">
+          <svg viewBox="0 0 480 170" role="img" aria-label="Un clúster con tres nodos; un nodo cae y su Pod se recrea en otro nodo sano">
+            <g font-family="Montserrat, sans-serif" font-weight="700" stroke="var(--black)" stroke-width="2">
+              <rect x="20" y="30" width="134" height="112" rx="14" fill="var(--white)" stroke-dasharray="7 5"/>
+              <rect x="173" y="30" width="134" height="112" rx="14" fill="var(--white)" stroke-dasharray="7 5"/>
+              <rect x="326" y="30" width="134" height="112" rx="14" fill="var(--white)" stroke-dasharray="7 5"/>
+              <text x="36" y="54" fill="var(--ink)" stroke="none" font-size="13">Nodo 1</text>
+              <text x="189" y="54" fill="var(--ink)" stroke="none" font-size="13">Nodo 2</text>
+              <text x="342" y="54" fill="var(--ink)" stroke="none" font-size="13">Nodo 3</text>
+              <rect x="36" y="68" width="102" height="26" rx="7" fill="var(--black)"/><text x="87" y="86" text-anchor="middle" fill="var(--white)" stroke="none" font-size="12">web-1</text>
+              <rect x="36" y="102" width="102" height="26" rx="7" fill="var(--black)"/><text x="87" y="120" text-anchor="middle" fill="var(--white)" stroke="none" font-size="12">web-2</text>
+              <rect x="189" y="68" width="102" height="26" rx="7" fill="var(--white)" stroke-dasharray="5 4"/><text x="240" y="86" text-anchor="middle" fill="var(--ink-muted)" stroke="none" font-size="12" text-decoration="line-through">web-3</text>
+              <rect x="342" y="68" width="102" height="26" rx="7" fill="var(--black)"/><text x="393" y="86" text-anchor="middle" fill="var(--white)" stroke="none" font-size="12">web-4</text>
+              <rect x="342" y="102" width="102" height="26" rx="7" fill="var(--yellow)"/><text x="393" y="120" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="12">web-3 nuevo</text>
+              <path d="M292 81 C 320 82, 322 112, 338 114" fill="none" stroke="var(--green)" stroke-width="3" stroke-dasharray="6 5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-head"><img src="/marca/iconos/kubernetes.svg" alt="" width="48" height="48"><h2>Intensivo de Kubernetes</h2></div>
+        <p>Qué es y cómo funciona Kubernetes: contenedores, Pods, nodos, Deployment, StatefulSet, DaemonSet y Services, con simulaciones de lo que ocurre cuando un nodo cae.</p>
+        <div class="chips"><span class="chip">Contenedores</span><span class="chip">Pods</span><span class="chip">Deployment</span><span class="chip">Services</span></div>
+        <a class="btn" href="/formaciones/kubernetes">Abrir formación →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-art">
+          <svg viewBox="0 0 480 170" role="img" aria-label="Una organización contiene una carpeta y un proyecto; los permisos se heredan hacia abajo">
+            <g font-family="Montserrat, sans-serif" font-weight="700" stroke="var(--black)" stroke-width="2">
+              <path d="M240 50 V62 M130 74 V62 H350 V74 M130 112 V124 M70 124 H190 M70 124 V128 M190 124 V128" fill="none"/>
+              <rect x="165" y="12" width="150" height="38" rx="10" fill="var(--blue)"/><text x="240.0" y="36" text-anchor="middle" fill="var(--white)" stroke="none" font-size="14">Organización</text><rect x="70" y="74" width="120" height="38" rx="10" fill="var(--yellow)"/><text x="130.0" y="98" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="14">Carpeta</text><rect x="290" y="74" width="120" height="38" rx="10" fill="var(--green)"/><text x="350.0" y="98" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="14">Proyecto</text><rect x="16" y="122" width="108" height="38" rx="10" fill="var(--orange)"/><text x="70.0" y="146" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="14">Proyecto</text><rect x="136" y="122" width="108" height="38" rx="10" fill="var(--red)"/><text x="190.0" y="146" text-anchor="middle" fill="var(--white)" stroke="none" font-size="14">Proyecto</text>
+              <path d="M446 20 V146" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M438 138 L446 148 L454 138" fill="none" stroke="var(--blue)" stroke-width="3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-head"><img src="/marca/iconos/nube.svg" alt="" width="48" height="48"><h2>Google Cloud: organización, permisos y facturación</h2></div>
+        <p>Cómo se organiza Google Cloud por dentro: jerarquía de recursos, IAM, APIs y OAuth, registros de auditoría, facturación y borrado de proyectos, con un mapa de dónde está cada cosa en la consola.</p>
+        <div class="chips"><span class="chip">IAM</span><span class="chip">OAuth</span><span class="chip">Registros</span><span class="chip">Facturación</span></div>
+        <a class="btn" href="/formaciones/google-cloud">Abrir formación →</a>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap cols">
+    <div><a class="logo-lab" href="/" aria-label="Laboratory, inicio"><img src="/marca/logo-laboratory-letra-negra.svg" alt="Laboratory" width="584" height="112"></a><p>© 2026 Diego Gabriel Martínez</p></div>
+    <div><strong>Formaciones</strong><ul><li><a href="/inteligencia-artificial">Inteligencia artificial</a></li><li><a href="/contenedores-y-nube">Contenedores y nube</a></li><li><a href="/redes">Redes y comunicaciones</a></li></ul></div>
+    <div><strong>Esta web</strong><ul><li><a href="/contacto">Contacto</a></li><li><a href="/privacidad-web">Privacidad y datos</a></li><li><a href="/aviso-legal">Aviso legal</a></li></ul></div>
+    <div><strong>Aplicación personal</strong><ul><li><a href="/privacidad">Política de privacidad</a></li><li><a href="/condiciones">Condiciones del servicio</a></li></ul></div>
+  </div>
+</footer>
+
+</body>
+</html>
