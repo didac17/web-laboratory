@@ -159,3 +159,59 @@ h1{ font-size: clamp(32px, 5vw, 46px); font-weight: 800; line-height: 1.1; lette
   .site-nav{ gap: 14px; font-size: 13px; }
   .site-head .logo-lab img{ height: 28px; }
 }
+
+/* Mosaico de la portada y de las áreas */
+:root{ --m-red:#123a7a; --m-nube:#0b3a24; --m-ia:#4a3600; }
+.band{ background: var(--black); color: var(--white); overflow: hidden; }
+.band .wrap{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+.band h1{ color: var(--white); text-wrap: balance; }
+.band .lead{ color: #d5d9e2; }
+.band .mos-d, .band .mos-a{ display: block; }
+.band .dib, .area-top .dib{ fill: none; stroke: var(--white); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.mos-d{ width: 330px; height: auto; margin: 32px 0; }
+.band .mos-m{ display: none; }
+.mos-a{ width: 372px; height: auto; }
+.band a{ color: inherit; }
+.band-cta{ display: inline-block; margin-top: 26px; background: var(--blue); color: var(--white) !important; font-weight: 700; font-size: 15px; text-decoration: none; padding: 13px 22px; }
+.band-cta:hover{ filter: brightness(1.1); }
+.band-area .wrap{ padding-top: 24px; padding-bottom: 24px; }
+.mosaico .areas{ gap: 3px; background: var(--surface); }
+.mosaico .area{ border-radius: 0; border-top: 0; }
+.mosaico .area-top{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 96px; padding: 14px 16px 14px 20px; color: var(--white); }
+.mosaico .area-top svg{ flex: 0 1 84px; min-width: 0; height: auto; }
+.mosaico .area-top h3{ font-size: 17.5px; flex: none; max-width: calc(100% - 60px); }
+/* a1: Telecomunicaciones, azul · a2: Infraestructura, verde · a3: IA, amarillo */
+.mosaico .area-top.a2{ background: var(--green); }
+.mosaico .area-top.a3{ background: var(--yellow); }
+.mosaico .area-top.a2, .mosaico .area-top.a3{ color: var(--black); }
+.mosaico .area-top.a2 .dib, .mosaico .area-top.a3 .dib{ stroke: var(--black); }
+.mosaico .area li a{ border-radius: 0; }
+.mosaico .closing{ border-radius: 0; }
+.mosaico .note, .mosaico .contact > *, .mosaico .btn, .mosaico .tabs a, .mosaico .card, .mosaico .card-art{ border-radius: 0; }
+.mosaico .tabs a[aria-current]{ background: var(--blue); border-color: var(--blue); color: var(--white); }
+/* al pulsar o pasar el ratón, cada área toma su color sólido, igual que su ficha */
+.band svg a{ -webkit-tap-highlight-color: transparent; outline-offset: 3px; }
+.band svg a:is(:active, :focus-visible) .dib{ stroke: var(--black) !important; }
+.band svg a.g-redes:is(:active, :focus-visible) .dib{ stroke: var(--white) !important; }
+.band svg a.g-redes:is(:active, :focus-visible) .cel{ fill: var(--blue); }
+.band svg a.g-nube:is(:active, :focus-visible) .cel{ fill: var(--green); }
+.band svg a.g-ia:is(:active, :focus-visible) .cel{ fill: var(--yellow); }
+@media (hover: hover){
+  .band svg a:hover .dib{ stroke: var(--black) !important; }
+  .band svg a.g-redes:hover .dib{ stroke: var(--white) !important; }
+  .band svg a.g-redes:hover .cel{ fill: var(--blue); }
+  .band svg a.g-nube:hover .cel{ fill: var(--green); }
+  .band svg a.g-ia:hover .cel{ fill: var(--yellow); }
+}
+/* cabecera en modo claro */
+:root:not([data-theme=dark]){ --m-red:#cfe0ff; --m-nube:#c9f0da; --m-ia:#ffe9b0; }
+:root:not([data-theme=dark]) .band{ background: var(--panel); color: var(--ink); border-bottom: 1px solid var(--line); }
+:root:not([data-theme=dark]) .band h1{ color: var(--ink); }
+:root:not([data-theme=dark]) .band .lead{ color: var(--ink-muted); }
+:root:not([data-theme=dark]) .band .dib{ stroke: var(--black); }
+@media (max-width: 860px){
+  .band .wrap{ grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 36px; }
+  .band .mos-d{ display: none; } .band .mos-m{ display: block; width: 100%; max-width: 560px; height: auto; margin-bottom: 28px; }
+  .mos-a{ width: 100%; max-width: 300px; margin-left: auto; }
+  .band-area .wrap{ padding-top: 28px; padding-bottom: 0; gap: 20px; }
+}

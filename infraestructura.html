@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contenedores y nube · Laboratory</title>
-<meta name="description" content="Formaciones de Laboratory sobre contenedores y nube: Docker, Kubernetes, Google Cloud.">
+<title>Infraestructura · Laboratory</title>
+<meta name="description" content="Formaciones de Laboratory sobre infraestructura: Docker, Kubernetes, Google Cloud.">
 <link rel="icon" href="/marca/favicon-laboratory-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/marca/favicon-laboratory-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="/marca/favicon-laboratory-180.png">
 <script src="/js/tema.js?v=1"></script>
-<link rel="stylesheet" href="/css/laboratorio.css?v=4">
+<link rel="stylesheet" href="/css/laboratorio.css?v=5">
 <script src="/js/menu.js?v=1" defer></script>
 </head>
 <body>
@@ -21,9 +21,9 @@
       <details class="menu">
         <summary><span class="d">Formaciones</span><span class="m">Menú</span></summary>
         <div class="menu-panel"><div class="wrap">
+          <div class="menu-area"><a href="/telecomunicaciones">Telecomunicaciones</a><ul><li><a href="/formaciones/ftth"><img src="/marca/iconos/fibra.svg" alt="" width="28" height="28">Redes FTTH</a></li><li><a href="/formaciones/5g"><img src="/marca/iconos/comunicaciones.svg" alt="" width="28" height="28">Redes 5G</a></li></ul></div>
+          <div class="menu-area"><a href="/infraestructura">Infraestructura</a><ul><li><a href="/formaciones/docker"><img src="/marca/iconos/docker.svg" alt="" width="28" height="28">Docker</a></li><li><a href="/formaciones/kubernetes"><img src="/marca/iconos/kubernetes.svg" alt="" width="28" height="28">Kubernetes</a></li><li><a href="/formaciones/google-cloud"><img src="/marca/iconos/nube.svg" alt="" width="28" height="28">Google Cloud</a></li></ul></div>
           <div class="menu-area"><a href="/inteligencia-artificial">Inteligencia artificial</a><ul><li><a href="/formaciones/ai-engineering"><img src="/marca/iconos/ia.svg" alt="" width="28" height="28">AI Engineering</a></li></ul></div>
-          <div class="menu-area"><a href="/contenedores-y-nube">Contenedores y nube</a><ul><li><a href="/formaciones/docker"><img src="/marca/iconos/docker.svg" alt="" width="28" height="28">Docker</a></li><li><a href="/formaciones/kubernetes"><img src="/marca/iconos/kubernetes.svg" alt="" width="28" height="28">Kubernetes</a></li><li><a href="/formaciones/google-cloud"><img src="/marca/iconos/nube.svg" alt="" width="28" height="28">Google Cloud</a></li></ul></div>
-          <div class="menu-area"><a href="/redes">Redes y comunicaciones</a><ul><li><a href="/formaciones/ftth"><img src="/marca/iconos/fibra.svg" alt="" width="28" height="28">Redes FTTH</a></li><li><a href="/formaciones/5g"><img src="/marca/iconos/comunicaciones.svg" alt="" width="28" height="28">Redes 5G</a></li></ul></div>
           <div class="menu-more"><a href="/">Portada</a><a href="/contacto">Contacto</a><a href="https://diegogabrielmartinez.com">Sobre mí</a></div>
         </div></div>
       </details>
@@ -34,14 +34,12 @@
   </div>
 </header>
 
-<main class="wrap">
-
+<main>
+<section class="band band-area"><div class="wrap"><div><h1>Infraestructura</h1>
+    <p class="lead">Cómo se empaquetan, despliegan y organizan los servicios, en un servidor propio o en la nube.</p></div><svg class="mos-a" viewBox="0 0 492 195" aria-hidden="true"><rect x="0" y="99" width="96" height="96" fill="var(--green)"/><rect x="99" y="0" width="96" height="96" fill="var(--yellow)"/><rect x="99" y="99" width="96" height="96" fill="var(--m-nube)"/><g fill="var(--m-nube)" class="cel"><rect x="198" y="0" width="96" height="96"/><rect x="198" y="99" width="96" height="96"/><rect x="297" y="0" width="96" height="96"/><rect x="297" y="99" width="96" height="96"/><rect x="396" y="0" width="96" height="96"/><rect x="396" y="99" width="96" height="96"/></g><g transform="translate(345.0 97.5) scale(0.8)" class="dib"><g transform="translate(0 12)"><path d="M0 -6V36M-96 36V16H96V36"/><path d="M-40 -8a25 25 0 0 1 -3 -49a39 39 0 0 1 74 -9a29.500 29.500 0 0 1 9 58z" fill="var(--blue)"/><rect x="-127" y="36" width="62" height="36" rx="8" fill="var(--green)"/><path d="M-108 47v14M-84 47v14"/><rect x="-31" y="36" width="62" height="36" rx="8" fill="var(--yellow)"/><path d="M-12 47v14M12 47v14"/><rect x="65" y="36" width="62" height="36" rx="8" fill="var(--orange)"/><path d="M84 47v14M108 47v14"/></g></g></svg></div></section>
+<div class="wrap mosaico">
   <p class="crumb"><a href="/">← Portada</a></p>
-  <section class="area-head">
-    <h1>Contenedores y nube</h1>
-    <p class="lead">Cómo se empaquetan, despliegan y organizan los servicios, en un servidor propio o en la nube.</p>
-    <nav class="tabs" aria-label="Áreas"><a href="/inteligencia-artificial">Inteligencia artificial</a><a href="/contenedores-y-nube" aria-current="page">Contenedores y nube</a><a href="/redes">Redes y comunicaciones</a></nav>
-  </section>
+  <div class="area-head"><nav class="tabs" aria-label="Áreas"><a href="/telecomunicaciones">Telecomunicaciones</a><a href="/infraestructura" aria-current="page">Infraestructura</a><a href="/inteligencia-artificial">Inteligencia artificial</a></nav></div>
 
   <section class="section" style="padding-top:0">
     <div class="cards">
@@ -107,12 +105,13 @@
     </div>
   </section>
 
+</div>
 </main>
 
 <footer class="site-foot">
   <div class="wrap cols">
     <div><a class="logo-lab" href="/" aria-label="Laboratory, inicio"><img src="/marca/logo-laboratory-letra-negra.svg" alt="Laboratory" width="584" height="112"></a><p>© 2026 Diego Gabriel Martínez</p></div>
-    <div><strong>Formaciones</strong><ul><li><a href="/inteligencia-artificial">Inteligencia artificial</a></li><li><a href="/contenedores-y-nube">Contenedores y nube</a></li><li><a href="/redes">Redes y comunicaciones</a></li></ul></div>
+    <div><strong>Formaciones</strong><ul><li><a href="/telecomunicaciones">Telecomunicaciones</a></li><li><a href="/infraestructura">Infraestructura</a></li><li><a href="/inteligencia-artificial">Inteligencia artificial</a></li></ul></div>
     <div><strong>Esta web</strong><ul><li><a href="/contacto">Contacto</a></li><li><a href="/privacidad-web">Privacidad y datos</a></li><li><a href="/aviso-legal">Aviso legal</a></li></ul></div>
     <div><strong>Aplicación personal</strong><ul><li><a href="/privacidad">Política de privacidad</a></li><li><a href="/condiciones">Condiciones del servicio</a></li></ul></div>
   </div>
